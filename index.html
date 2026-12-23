@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7fb">
-  <title>Pelaporan Pencapaian Reliability BG Bekasi (v14)</title>
+  <title>Pelaporan Pencapaian Reliability BG Bekasi (v15 - Supabase)</title>
   <style>
     :root {
       color-scheme: light;
@@ -311,172 +311,30 @@
 
     .save-status { min-height: 20px; margin: 10px 2px 0; color: var(--muted); font-size: .78rem; }
 
-    /* Modal HARIAN PROBLEM OUT SLA - FULL SCREEN */
     .sla-modal-backdrop[hidden] { display: none; }
-    .sla-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: #f4f7fb;
-      display: flex;
-      padding: 0;
-    }
-    .sla-modal {
-      width: 100vw;
-      height: 100vh;
-      max-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-      border-radius: 0;
-      border: 0;
-      box-shadow: none;
-    }
-    .sla-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: #009fe3;
-      color: #071d2c;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .sla-modal-head .slot-pill {
-      background: #12304a;
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: .85rem;
-    }
-    .sla-modal-close {
-      border: 0;
-      background: #12304a;
-      color: #fff;
-      border-radius: 6px;
-      padding: 7px 14px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .sla-modal-body {
-      padding: 14px 18px 20px;
-      overflow: auto;
-      flex: 1 1 auto;
-    }
-    .sla-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .sla-modal-backdrop { position: fixed; inset: 0; z-index: 999; background: #f4f7fb; display: flex; padding: 0; }
+    .sla-modal { width: 100vw; height: 100vh; max-height: 100vh; display: flex; flex-direction: column; background: #fff; }
+    .sla-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: #009fe3; color: #071d2c; font-weight: 800; flex-shrink: 0; }
+    .sla-modal-head .slot-pill { background: #12304a; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: .85rem; }
+    .sla-modal-close { border: 0; background: #12304a; color: #fff; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-weight: 700; }
+    .sla-modal-body { padding: 14px 18px 20px; overflow: auto; flex: 1 1 auto; }
+    .sla-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .sla-filter-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .85rem; }
     .sla-table-wrap { overflow: visible; border: 1px solid #94a3b8; }
-    table.sla-table {
-      width: 100%;
-      min-width: 1050px;
-      border-collapse: collapse;
-      font-size: .82rem;
-    }
-    table.sla-table th {
-      background: #b8c6dc;
-      color: #0f172a;
-      border: 1px solid #64748b;
-      padding: 8px 6px;
-      text-transform: uppercase;
-      font-size: .74rem;
-    }
-    table.sla-table td {
-      border: 1px solid #94a3b8;
-      padding: 0;
-      vertical-align: top;
-    }
-    table.sla-table td.no-cell {
-      background: #f1f5f9;
-      text-align: center;
-      font-weight: 700;
-      padding: 8px 6px;
-      width: 46px;
-      vertical-align: middle;
-      cursor: pointer;
-      position: relative;
-      user-select: none;
-    }
+    table.sla-table { width: 100%; min-width: 1050px; border-collapse: collapse; font-size: .82rem; }
+    table.sla-table th { background: #b8c6dc; color: #0f172a; border: 1px solid #64748b; padding: 8px 6px; text-transform: uppercase; font-size: .74rem; }
+    table.sla-table td { border: 1px solid #94a3b8; padding: 0; vertical-align: top; }
+    table.sla-table td.no-cell { background: #f1f5f9; text-align: center; font-weight: 700; padding: 8px 6px; width: 46px; vertical-align: middle; cursor: pointer; position: relative; user-select: none; }
     table.sla-table td.no-cell:hover { background: #e2e8f0 !important; }
-    .sla-no-popover {
-      position: absolute;
-      left: 0;
-      top: 100%;
-      z-index: 20;
-      min-width: 155px;
-      padding: 8px 10px;
-      background: #ffffff;
-      border: 1px solid #64748b;
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgb(15 23 42 / 18%);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-      font-weight: 600;
-      font-size: .78rem;
-      color: #0f172a;
-    }
+    .sla-no-popover { position: absolute; left: 0; top: 100%; z-index: 20; min-width: 155px; padding: 8px 10px; background: #fff; border: 1px solid #64748b; border-radius: 8px; box-shadow: 0 8px 20px rgb(15 23 42 / 18%); display: flex; flex-direction: column; gap: 8px; text-align: left; font-weight: 600; font-size: .78rem; color: #0f172a; }
     .sla-no-popover label { display: flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
-    .sla-no-popover button {
-      border: 0;
-      background: #b83d3d;
-      color: #fff;
-      padding: 5px 8px;
-      border-radius: 6px;
-      font: inherit;
-      font-size: .75rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    table.sla-table input:not([type="checkbox"]),
-    table.sla-table select,
-    table.sla-table textarea {
-      width: 100%;
-      border: 0;
-      padding: 8px 7px;
-      font: inherit;
-      font-size: .82rem;
-      line-height: 1.4;
-      background: transparent;
-      color: #0f172a;
-      outline: none;
-    }
-    table.sla-table textarea.sla-note-input {
-      min-height: 36px;
-      resize: none;
-      overflow: hidden;
-      white-space: pre-wrap;
-      word-break: break-word;
-      display: block;
-    }
+    .sla-no-popover button { border: 0; background: #b83d3d; color: #fff; padding: 5px 8px; border-radius: 6px; font: inherit; font-size: .75rem; font-weight: 700; cursor: pointer; }
+    table.sla-table input:not([type="checkbox"]), table.sla-table select, table.sla-table textarea { width: 100%; border: 0; padding: 8px 7px; font: inherit; font-size: .82rem; line-height: 1.4; background: transparent; color: #0f172a; outline: none; }
+    table.sla-table textarea.sla-note-input { min-height: 36px; resize: none; overflow: hidden; white-space: pre-wrap; word-break: break-word; display: block; }
     table.sla-table tr.sla-row-green td { background: #d8e4bc; }
     table.sla-table tr.sla-row-red td { background: #ffd9d9; }
-    table.sla-table input:not([type="checkbox"]):focus,
-    table.sla-table select:focus,
-    table.sla-table textarea:focus {
-      background: #fff;
-      box-shadow: inset 0 0 0 2px var(--blue);
-    }
-    .sla-paste-box {
-      width: 100%;
-      min-height: 64px;
-      margin-top: 12px;
-      padding: 8px 10px;
-      border: 1px dashed #94a3b8;
-      border-radius: 8px;
-      font: inherit;
-      font-size: .8rem;
-    }
+    .sla-paste-box { width: 100%; min-height: 64px; margin-top: 12px; padding: 8px 10px; border: 1px dashed #94a3b8; border-radius: 8px; font: inherit; font-size: .8rem; }
 
-    /* Kelolaan & Setting */
     .kelolaan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
     .kelolaan-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
     .kelolaan-card.atm { border-top: 4px solid #1d5f91; }
@@ -561,7 +419,7 @@
 
         <div class="report-note">
           <span aria-hidden="true">●</span>
-          <span>Isi pencapaian 0–100; nilai bulat seperti 99 otomatis tampil sebagai 99,00. Perubahan langsung mengupdate <strong>Bulanan ATM, CRM, dan JALIN</strong> serta tersinkron ke Google Sheets.</span>
+          <span>Isi pencapaian 0–100; nilai bulat seperti 99 otomatis tampil sebagai 99,00. Perubahan langsung mengupdate <strong>Bulanan ATM, CRM, dan JALIN</strong> serta tersinkron ke Supabase.</span>
         </div>
 
         <div class="legend">
@@ -617,7 +475,7 @@
         <div class="table-card" style="margin-top:14px;padding:14px 16px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
             <div>
-              <strong style="color:var(--navy);font-size:.9rem;">History Kalender Tersimpan (Google Sheets &amp; Lokal)</strong>
+              <strong style="color:var(--navy);font-size:.9rem;">History Kalender Tersimpan (Supabase &amp; Lokal)</strong>
               <div id="sync-status-badge" style="font-size:.78rem;color:var(--muted);">Mode: Menunggu sinkronisasi...</div>
             </div>
             <button class="report-action-button secondary" id="refresh-cloud-btn" type="button">Refresh dari Server</button>
@@ -630,35 +488,21 @@
       <section class="page-panel" id="page-2" aria-label="Dashboard Bulanan ATM" hidden>
         <div class="report-heading">
           <div>
-            <div class="title-with-badge">
-              <h2>Dashboard Bulanan ATM</h2>
-              <span class="readonly-badge">Read-Only</span>
-            </div>
+            <div class="title-with-badge"><h2>Dashboard Bulanan ATM</h2><span class="readonly-badge">Read-Only</span></div>
             <p>Klik sel &lt; 100% untuk mengisi/melihat <strong>HARIAN PROBLEM OUT SLA</strong> (sharing ATM, CRM, JALIN).</p>
           </div>
           <div class="report-tools">
-            <div class="report-controls-row">
-              <label class="date-control" for="atm-month-picker">Pilih Bulan<input id="atm-month-picker" type="month"></label>
-            </div>
+            <div class="report-controls-row"><label class="date-control" for="atm-month-picker">Pilih Bulan<input id="atm-month-picker" type="month"></label></div>
             <div class="report-action-group">
               <button class="report-action-button capture" id="atm-capture-png" type="button">Tangkapan Layar PNG</button>
               <button class="report-action-button" id="atm-export-csv" type="button">Unduh CSV</button>
             </div>
           </div>
         </div>
-        <div class="report-note readonly-note">
-          <span aria-hidden="true">🔒</span>
-          <span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama. Segitiga kecil di pojok sel menandakan sudah ada catatan.</span>
-        </div>
+        <div class="report-note readonly-note"><span aria-hidden="true">🔒</span><span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama.</span></div>
         <div class="monthly-stack">
-          <div class="table-card">
-            <div class="monthly-banner"><h3 id="atm-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div>
-            <div class="table-scroll"><table class="monthly-table" id="atm-monthly-table-before"><thead id="atm-monthly-thead-before"></thead><tbody id="atm-monthly-tbody-before"></tbody></table></div>
-          </div>
-          <div class="table-card">
-            <div class="monthly-banner"><h3 id="atm-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div>
-            <div class="table-scroll"><table class="monthly-table" id="atm-monthly-table-after"><thead id="atm-monthly-thead-after"></thead><tbody id="atm-monthly-tbody-after"></tbody></table></div>
-          </div>
+          <div class="table-card"><div class="monthly-banner"><h3 id="atm-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="atm-monthly-table-before"><thead id="atm-monthly-thead-before"></thead><tbody id="atm-monthly-tbody-before"></tbody></table></div></div>
+          <div class="table-card"><div class="monthly-banner"><h3 id="atm-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="atm-monthly-table-after"><thead id="atm-monthly-thead-after"></thead><tbody id="atm-monthly-tbody-after"></tbody></table></div></div>
         </div>
         <p class="save-status" id="atm-save-status" role="status" aria-live="polite"></p>
       </section>
@@ -667,35 +511,21 @@
       <section class="page-panel" id="page-3" aria-label="Dashboard Bulanan CRM" hidden>
         <div class="report-heading">
           <div>
-            <div class="title-with-badge">
-              <h2>Dashboard Bulanan CRM</h2>
-              <span class="readonly-badge">Read-Only</span>
-            </div>
+            <div class="title-with-badge"><h2>Dashboard Bulanan CRM</h2><span class="readonly-badge">Read-Only</span></div>
             <p>Klik sel &lt; 100% untuk mengisi/melihat <strong>HARIAN PROBLEM OUT SLA</strong> (sharing ATM, CRM, JALIN).</p>
           </div>
           <div class="report-tools">
-            <div class="report-controls-row">
-              <label class="date-control" for="crm-month-picker">Pilih Bulan<input id="crm-month-picker" type="month"></label>
-            </div>
+            <div class="report-controls-row"><label class="date-control" for="crm-month-picker">Pilih Bulan<input id="crm-month-picker" type="month"></label></div>
             <div class="report-action-group">
               <button class="report-action-button capture" id="crm-capture-png" type="button">Tangkapan Layar PNG</button>
               <button class="report-action-button" id="crm-export-csv" type="button">Unduh CSV</button>
             </div>
           </div>
         </div>
-        <div class="report-note readonly-note">
-          <span aria-hidden="true">🔒</span>
-          <span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama. Segitiga kecil di pojok sel menandakan sudah ada catatan.</span>
-        </div>
+        <div class="report-note readonly-note"><span aria-hidden="true">🔒</span><span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama.</span></div>
         <div class="monthly-stack">
-          <div class="table-card">
-            <div class="monthly-banner"><h3 id="crm-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div>
-            <div class="table-scroll"><table class="monthly-table" id="crm-monthly-table-before"><thead id="crm-monthly-thead-before"></thead><tbody id="crm-monthly-tbody-before"></tbody></table></div>
-          </div>
-          <div class="table-card">
-            <div class="monthly-banner"><h3 id="crm-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div>
-            <div class="table-scroll"><table class="monthly-table" id="crm-monthly-table-after"><thead id="crm-monthly-thead-after"></thead><tbody id="crm-monthly-tbody-after"></tbody></table></div>
-          </div>
+          <div class="table-card"><div class="monthly-banner"><h3 id="crm-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="crm-monthly-table-before"><thead id="crm-monthly-thead-before"></thead><tbody id="crm-monthly-tbody-before"></tbody></table></div></div>
+          <div class="table-card"><div class="monthly-banner"><h3 id="crm-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="crm-monthly-table-after"><thead id="crm-monthly-thead-after"></thead><tbody id="crm-monthly-tbody-after"></tbody></table></div></div>
         </div>
         <p class="save-status" id="crm-save-status" role="status" aria-live="polite"></p>
       </section>
@@ -704,47 +534,28 @@
       <section class="page-panel" id="page-4" aria-label="Dashboard Bulanan JALIN" hidden>
         <div class="report-heading">
           <div>
-            <div class="title-with-badge">
-              <h2>Dashboard Bulanan JALIN</h2>
-              <span class="readonly-badge">Read-Only</span>
-            </div>
+            <div class="title-with-badge"><h2>Dashboard Bulanan JALIN</h2><span class="readonly-badge">Read-Only</span></div>
             <p>Klik sel &lt; 100% untuk mengisi/melihat <strong>HARIAN PROBLEM OUT SLA</strong> (sharing ATM, CRM, JALIN).</p>
           </div>
           <div class="report-tools">
-            <div class="report-controls-row">
-              <label class="date-control" for="jalin-month-picker">Pilih Bulan<input id="jalin-month-picker" type="month"></label>
-            </div>
+            <div class="report-controls-row"><label class="date-control" for="jalin-month-picker">Pilih Bulan<input id="jalin-month-picker" type="month"></label></div>
             <div class="report-action-group">
               <button class="report-action-button capture" id="jalin-capture-png" type="button">Tangkapan Layar PNG</button>
               <button class="report-action-button" id="jalin-export-csv" type="button">Unduh CSV</button>
             </div>
           </div>
         </div>
-        <div class="report-note readonly-note">
-          <span aria-hidden="true">🔒</span>
-          <span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama. Segitiga kecil di pojok sel menandakan sudah ada catatan.</span>
-        </div>
+        <div class="report-note readonly-note"><span aria-hidden="true">🔒</span><span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama.</span></div>
         <div class="monthly-stack">
-          <div class="table-card">
-            <div class="monthly-banner"><h3 id="jalin-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div>
-            <div class="table-scroll"><table class="monthly-table" id="jalin-monthly-table-before"><thead id="jalin-monthly-thead-before"></thead><tbody id="jalin-monthly-tbody-before"></tbody></table></div>
-          </div>
-          <div class="table-card">
-            <div class="monthly-banner"><h3 id="jalin-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div>
-            <div class="table-scroll"><table class="monthly-table" id="jalin-monthly-table-after"><thead id="jalin-monthly-thead-after"></thead><tbody id="jalin-monthly-tbody-after"></tbody></table></div>
-          </div>
+          <div class="table-card"><div class="monthly-banner"><h3 id="jalin-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="jalin-monthly-table-before"><thead id="jalin-monthly-thead-before"></thead><tbody id="jalin-monthly-tbody-before"></tbody></table></div></div>
+          <div class="table-card"><div class="monthly-banner"><h3 id="jalin-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="jalin-monthly-table-after"><thead id="jalin-monthly-thead-after"></thead><tbody id="jalin-monthly-tbody-after"></tbody></table></div></div>
         </div>
         <p class="save-status" id="jalin-save-status" role="status" aria-live="polite"></p>
       </section>
 
       <!-- KELOLAAN -->
       <section class="page-panel" id="page-kelolaan" aria-label="Pengaturan Jumlah Kelolaan" hidden>
-        <div class="report-heading">
-          <div>
-            <h2>Pengaturan Jumlah Kelolaan</h2>
-            <p>Atur jumlah unit kelolaan ATM, CRM, dan JALIN untuk menghitung rumus pembagian persentase (bobot) reliability secara otomatis.</p>
-          </div>
-        </div>
+        <div class="report-heading"><div><h2>Pengaturan Jumlah Kelolaan</h2><p>Atur jumlah unit kelolaan ATM, CRM, dan JALIN untuk menghitung rumus pembagian persentase (bobot) reliability secara otomatis.</p></div></div>
         <div class="kelolaan-grid">
           <div class="kelolaan-card atm"><label for="qty-atm">Jumlah Kelolaan ATM (Unit)</label><input id="qty-atm" type="number" min="0" step="1" value="0"><div class="kelolaan-weight" id="weight-atm">Bobot: 0,00%</div></div>
           <div class="kelolaan-card crm"><label for="qty-crm">Jumlah Kelolaan CRM (Unit)</label><input id="qty-crm" type="number" min="0" step="1" value="0"><div class="kelolaan-weight" id="weight-crm">Bobot: 0,00%</div></div>
@@ -796,7 +607,7 @@
     </main>
   </div>
 
-  <!-- MODAL HARIAN PROBLEM OUT SLA (FULL-SCREEN & MULTI-PROYEK) -->
+  <!-- MODAL HARIAN PROBLEM OUT SLA -->
   <div class="sla-modal-backdrop" id="sla-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sla-modal-title">
     <div class="sla-modal">
       <div class="sla-modal-head">
@@ -837,7 +648,7 @@
             <tbody id="sla-tbody"></tbody>
           </table>
         </div>
-        <textarea class="sla-paste-box" id="sla-paste-input" placeholder="Opsional: paste baris dari Excel/WPS (format: PROYEK[tab]TID[tab]LOKASI[tab]CLUSTER[tab]CUSTODY[tab]PROBLEM[tab]KETERANGAN) lalu klik Terapkan Paste."></textarea>
+        <textarea class="sla-paste-box" id="sla-paste-input" placeholder="Opsional: paste baris dari Excel/WPS lalu klik Terapkan Paste."></textarea>
         <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <button type="button" class="report-action-button secondary" id="sla-apply-paste-btn">Terapkan Paste</button>
           <span id="sla-status" style="font-size:.8rem;color:#334155;"></span>
@@ -846,8 +657,15 @@
     </div>
   </div>
 
-  <script>
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwat8ajFkzgzy5nywDruSQaFaRFVX3C6DMlwbGpTEiJIwndWooM2Imxhs7bpu2egANm/exec;
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://ybinqrmbqbfeihuntjxg.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_TLsYbwYvzHkgkGHoxueQ0Q_4r9b3SpZ';
+
+    const hasSupabase = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith('ISI_');
+    const supabase = hasSupabase ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
     const menuButtons = document.querySelectorAll('.menu-button');
     const pages = document.querySelectorAll('.page-panel');
     const reportDate = document.getElementById('report-date');
@@ -870,12 +688,12 @@
       { key: 'admin1', name: 'Admin 1', group: 'admin' }, { key: 'admin2', name: 'Admin 2', group: 'admin' }, { key: 'admin3', name: 'Admin 3', group: 'admin' },
       { key: 'assmen1', name: 'Assmen 1', group: 'assmen' }, { key: 'assmen2', name: 'Assmen 2', group: 'assmen' }
     ];
+
     let saveTimer;
     let kelolaanTimer;
-    let isHydratingFromCloud = false;
-    let isSyncingMonth = false;
+    let isHydrating = false;
+    let isSyncing = false;
     const monthlyDashboards = {};
-
     const syncBadge = document.getElementById('sync-status-badge');
     const historyChips = document.getElementById('history-date-chips');
     const refreshCloudBtn = document.getElementById('refresh-cloud-btn');
@@ -885,409 +703,11 @@
       const m = String(val || '').trim().match(/^(\d{4}-\d{2}-\d{2})/);
       return m ? m[1] : '';
     }
-
-    function hasCloudBackend() {
-      return typeof GOOGLE_SCRIPT_URL === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(GOOGLE_SCRIPT_URL.trim());
-    }
-
     function setSyncBadge(text, color = '#738295') {
       if (!syncBadge) return;
       syncBadge.textContent = text;
       syncBadge.style.color = color;
     }
-
-    async function apiGet(params) {
-      if (!hasCloudBackend()) return null;
-      const url = new URL(GOOGLE_SCRIPT_URL.trim());
-      Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-      url.searchParams.set('_ts', String(Date.now()));
-      const res = await fetch(url.toString(), { method: 'GET', cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    }
-
-    async function apiPost(payload) {
-      if (!hasCloudBackend()) return null;
-      const res = await fetch(GOOGLE_SCRIPT_URL.trim(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    }
-
-    // --- Shared SLA Notes Storage ---
-    function slaSlotKey(dateStr, phase, hour) {
-      return `reliability-bg-bekasi-sla-notes-${normalizeDateKey(dateStr)}|${phase}|${String(hour)}`;
-    }
-    function loadSlaNotes(dateStr, phase, hour) {
-      try {
-        const raw = JSON.parse(localStorage.getItem(slaSlotKey(dateStr, phase, hour)) || '[]');
-        return Array.isArray(raw) ? raw : [];
-      } catch (e) { return []; }
-    }
-    function saveSlaNotesLocal(dateStr, phase, hour, rows) {
-      const cleaned = rows.filter((r) => [r.tid, r.location, r.cluster, r.custody, r.problem, r.note].some((v) => String(v || '').trim() !== ''));
-      if (cleaned.length === 0) localStorage.removeItem(slaSlotKey(dateStr, phase, hour));
-      else localStorage.setItem(slaSlotKey(dateStr, phase, hour), JSON.stringify(cleaned));
-      return cleaned;
-    }
-    function saveSlaNotes(dateStr, phase, hour, rows) {
-      const normDate = normalizeDateKey(dateStr);
-      const cleaned = saveSlaNotesLocal(normDate, phase, hour, rows);
-      if (!hasCloudBackend() || isHydratingFromCloud) return;
-      setSyncBadge('Menyimpan catatan SLA ke Google Sheets...', '#1d5f91');
-      apiPost({ action: 'saveSla', date: normDate, phase, hour: String(hour), rows: cleaned })
-        .then(() => setSyncBadge(`Catatan SLA tersimpan ke Sheet (${normDate} ${hour}.00)`, '#087e70'))
-        .catch((err) => setSyncBadge(`SLA tersimpan lokal (gagal ke Sheet): ${err.message}`, '#b83d3d'));
-    }
-    function listMonthSlaNotes(ym) {
-      const prefix = 'reliability-bg-bekasi-sla-notes-';
-      const result = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k || !k.startsWith(prefix)) continue;
-        const meta = k.slice(prefix.length);
-        const [dateStr, phase, hour] = meta.split('|');
-        const normDate = normalizeDateKey(dateStr);
-        if (!normDate || !normDate.startsWith(ym + '-')) continue;
-        const rows = loadSlaNotes(normDate, phase, hour);
-        rows.forEach((r, idx) => result.push({ dateStr: normDate, phase, hour, no: idx + 1, ...r }));
-      }
-      result.sort((a, b) => `${a.dateStr}|${a.phase}|${String(a.hour).padStart(2, '0')}`.localeCompare(`${b.dateStr}|${b.phase}|${String(b.hour).padStart(2, '0')}`));
-      return result;
-    }
-
-    // --- Modal Logic ---
-    const slaModal = document.getElementById('sla-modal');
-    const slaTbody = document.getElementById('sla-tbody');
-    const slaFilterProject = document.getElementById('sla-filter-project');
-    const slaStatus = document.getElementById('sla-status');
-    let activeSlaContext = null;
-    let selectedSlaRowIndex = -1;
-
-    function closeAllNoPopovers() {
-      document.querySelectorAll('.sla-no-popover').forEach((el) => el.remove());
-    }
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('td.no-cell')) closeAllNoPopovers();
-    });
-
-    function autoResizeTextarea(el) {
-      el.style.height = 'auto';
-      el.style.height = `${Math.max(36, el.scrollHeight)}px`;
-    }
-
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const paragraphs = String(text ?? '').split(/\r?\n/);
-      const lines = [];
-      paragraphs.forEach((p) => {
-        const words = p.split(/\s+/).filter(Boolean);
-        if (!words.length) { lines.push(''); return; }
-        let line = words[0];
-        for (let i = 1; i < words.length; i++) {
-          const test = `${line} ${words[i]}`;
-          if (ctx.measureText(test).width <= maxWidth) line = test;
-          else { lines.push(line); line = words[i]; }
-        }
-        lines.push(line);
-      });
-      return lines.length ? lines : [''];
-    }
-
-    function renderSlaRows(rows) {
-      slaTbody.innerHTML = '';
-      const focusProj = slaFilterProject.checked && activeSlaContext ? activeSlaContext.projectKey.toUpperCase() : '';
-      const displayRows = rows.length ? rows : [{ project: activeSlaContext?.projectKey.toUpperCase() || 'ATM', tid: '', location: '', cluster: '', custody: '', problem: 'OFFLINE', note: '', active: true }];
-
-      displayRows.forEach((row, idx) => {
-        if (focusProj && String(row.project || '').toUpperCase() !== focusProj) return;
-        const tr = document.createElement('tr');
-        const isActive = row.active !== false;
-        tr.dataset.active = isActive ? 'true' : 'false';
-        tr.classList.add(isActive ? 'sla-row-green' : 'sla-row-red');
-
-        const tdNo = document.createElement('td');
-        tdNo.className = 'no-cell';
-        tdNo.title = 'Klik nomor untuk atur ceklis warna / hapus baris';
-        tdNo.textContent = idx + 1;
-
-        tdNo.addEventListener('click', (e) => {
-          if (e.target.closest('.sla-no-popover')) return;
-          closeAllNoPopovers();
-          selectedSlaRowIndex = idx;
-
-          const pop = document.createElement('div');
-          pop.className = 'sla-no-popover';
-
-          const lbl = document.createElement('label');
-          const chk = document.createElement('input');
-          chk.type = 'checkbox';
-          chk.checked = tr.dataset.active !== 'false';
-          lbl.append(chk, document.createTextNode(chk.checked ? 'Aktif (Hijau)' : 'Tidak Aktif (Merah)'));
-          chk.addEventListener('change', () => {
-            const on = chk.checked;
-            tr.dataset.active = on ? 'true' : 'false';
-            tr.classList.toggle('sla-row-green', on);
-            tr.classList.toggle('sla-row-red', !on);
-            lbl.lastChild.textContent = on ? 'Aktif (Hijau)' : 'Tidak Aktif (Merah)';
-          });
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.textContent = 'Hapus Baris Ini';
-          delBtn.addEventListener('click', () => {
-            const cur = collectSlaRowsFromTable();
-            cur.splice(idx, 1);
-            renderSlaRows(cur);
-            slaStatus.textContent = `Baris ${idx + 1} dihapus. Klik Simpan Catatan untuk menyimpan.`;
-          });
-
-          pop.append(lbl, delBtn);
-          tdNo.appendChild(pop);
-        });
-        tr.appendChild(tdNo);
-
-        const tdProj = document.createElement('td');
-        const selProj = document.createElement('select');
-        ['ATM', 'CRM', 'JALIN'].forEach((p) => {
-          const opt = document.createElement('option');
-          opt.value = p; opt.textContent = p;
-          if ((row.project || 'ATM').toUpperCase() === p) opt.selected = true;
-          selProj.appendChild(opt);
-        });
-        tdProj.appendChild(selProj);
-        tr.appendChild(tdProj);
-
-        const makeInp = (val, ph) => {
-          const td = document.createElement('td');
-          const inp = document.createElement('input');
-          inp.value = val || ''; inp.placeholder = ph;
-          td.appendChild(inp);
-          return { td, inp };
-        };
-
-        const cTid = makeInp(row.tid, 'TID');
-        const cLoc = makeInp(row.location, 'Lokasi');
-        const cClu = makeInp(row.cluster, 'Cluster');
-        const cCus = makeInp(row.custody, 'Custody');
-        const cPrb = makeInp(row.problem, 'OFFLINE / DF');
-
-        const tdNote = document.createElement('td');
-        const taNote = document.createElement('textarea');
-        taNote.className = 'sla-note-input';
-        taNote.rows = 1;
-        taNote.placeholder = 'Keterangan / alasan out SLA (bisa lanjut ganti baris)';
-        taNote.value = row.note || '';
-        taNote.addEventListener('input', () => autoResizeTextarea(taNote));
-        tdNote.appendChild(taNote);
-
-        tr.append(cTid.td, cLoc.td, cClu.td, cCus.td, cPrb.td, tdNote);
-        slaTbody.appendChild(tr);
-        requestAnimationFrame(() => autoResizeTextarea(taNote));
-      });
-    }
-
-    function collectSlaRowsFromTable() {
-      const existing = activeSlaContext ? loadSlaNotes(activeSlaContext.dateStr, activeSlaContext.phase, activeSlaContext.hour) : [];
-      const focusProj = slaFilterProject.checked && activeSlaContext ? activeSlaContext.projectKey.toUpperCase() : '';
-      const tableRows = Array.from(slaTbody.querySelectorAll('tr')).map((tr) => {
-        const sel = tr.querySelector('select');
-        const inps = tr.querySelectorAll('input:not([type="checkbox"])');
-        const ta = tr.querySelector('textarea');
-        return {
-          project: sel?.value || 'ATM',
-          tid: inps[0]?.value.trim() || '',
-          location: inps[1]?.value.trim() || '',
-          cluster: inps[2]?.value.trim() || '',
-          custody: inps[3]?.value.trim() || '',
-          problem: inps[4]?.value.trim() || '',
-          note: ta?.value.trim() || '',
-          active: tr.dataset.active !== 'false'
-        };
-      });
-      if (!focusProj) return tableRows;
-      const others = existing.filter((r) => String(r.project || '').toUpperCase() !== focusProj);
-      return [...others, ...tableRows];
-    }
-
-    function openSlaModal({ dateStr, phase, hour, projectKey, value }) {
-      activeSlaContext = { dateStr, phase, hour, projectKey, value };
-      selectedSlaRowIndex = -1;
-      slaFilterProject.checked = false;
-      document.getElementById('sla-slot-hour').textContent = `${String(hour).padStart(2, '0')}.00`;
-      document.getElementById('sla-modal-title').textContent = `HARIAN PROBLEM OUT SLA — ${dateStr} (${phase === 'before' ? 'Sebelum Sanggahan' : 'Setelah Sanggahan'})`;
-      document.getElementById('sla-slot-meta').textContent = `Dipicu dari ${projectKey.toUpperCase()} (${value.toFixed(2).replace('.', ',')}%) • Sharing ATM, CRM, JALIN`;
-      slaStatus.textContent = '';
-      document.getElementById('sla-paste-input').value = '';
-      renderSlaRows(loadSlaNotes(dateStr, phase, hour));
-      slaModal.hidden = false;
-    }
-
-    document.getElementById('sla-close-btn').addEventListener('click', () => { closeAllNoPopovers(); slaModal.hidden = true; });
-    slaModal.addEventListener('click', (e) => { if (e.target === slaModal) { closeAllNoPopovers(); slaModal.hidden = true; } });
-    slaFilterProject.addEventListener('change', () => {
-      if (!activeSlaContext) return;
-      renderSlaRows(loadSlaNotes(activeSlaContext.dateStr, activeSlaContext.phase, activeSlaContext.hour));
-    });
-    document.getElementById('sla-add-row-btn').addEventListener('click', () => {
-      const cur = collectSlaRowsFromTable();
-      cur.push({ project: activeSlaContext?.projectKey.toUpperCase() || 'ATM', tid: '', location: '', cluster: '', custody: '', problem: 'OFFLINE', note: '', active: true });
-      renderSlaRows(cur);
-    });
-    document.getElementById('sla-delete-row-btn').addEventListener('click', () => {
-      const cur = collectSlaRowsFromTable();
-      if (!cur.length) return;
-      const targetIdx = selectedSlaRowIndex >= 0 && selectedSlaRowIndex < cur.length ? selectedSlaRowIndex : cur.length - 1;
-      cur.splice(targetIdx, 1);
-      selectedSlaRowIndex = -1;
-      renderSlaRows(cur);
-      slaStatus.textContent = `Baris ${targetIdx + 1} dihapus. Klik Simpan Catatan untuk menyimpan.`;
-    });
-    document.getElementById('sla-save-btn').addEventListener('click', () => {
-      if (!activeSlaContext) return;
-      const rows = collectSlaRowsFromTable();
-      saveSlaNotes(activeSlaContext.dateStr, activeSlaContext.phase, activeSlaContext.hour, rows);
-      slaStatus.textContent = 'Catatan tersimpan & tersinkron ke Google Sheets + bulanan.';
-      Object.values(monthlyDashboards).forEach((d) => d.render());
-    });
-    document.getElementById('sla-clear-btn').addEventListener('click', () => {
-      if (!activeSlaContext) return;
-      const { dateStr, phase, hour } = activeSlaContext;
-      localStorage.removeItem(slaSlotKey(dateStr, phase, hour));
-      renderSlaRows([]);
-      slaStatus.textContent = 'Semua catatan pada slot ini dihapus.';
-      Object.values(monthlyDashboards).forEach((d) => d.render());
-      if (hasCloudBackend()) {
-        setSyncBadge('Menghapus catatan SLA di Google Sheets...', '#1d5f91');
-        apiPost({ action: 'clearSla', date: dateStr, phase, hour: String(hour) })
-          .then(() => setSyncBadge(`Catatan SLA slot ${dateStr} ${hour}.00 dihapus dari Sheet`, '#087e70'))
-          .catch((err) => setSyncBadge(`Gagal hapus di Sheet (terhapus lokal): ${err.message}`, '#b83d3d'));
-      }
-    });
-    document.getElementById('sla-apply-paste-btn').addEventListener('click', () => {
-      const text = document.getElementById('sla-paste-input').value.trim();
-      if (!text) return;
-      const parsed = text.split(/\r?\n/).map((line) => {
-        const cols = line.split('\t');
-        const firstUpper = (cols[0] || '').trim().toUpperCase();
-        const hasProj = ['ATM', 'CRM', 'JALIN'].includes(firstUpper);
-        const offset = hasProj ? 1 : 0;
-        return {
-          project: hasProj ? firstUpper : (activeSlaContext?.projectKey.toUpperCase() || 'ATM'),
-          tid: (cols[offset] || '').trim(),
-          location: (cols[offset + 1] || '').trim(),
-          cluster: (cols[offset + 2] || '').trim(),
-          custody: (cols[offset + 3] || '').trim(),
-          problem: (cols[offset + 4] || 'OFFLINE').trim(),
-          note: (cols[offset + 5] || '').trim(),
-          active: true
-        };
-      });
-      renderSlaRows([...collectSlaRowsFromTable().filter((r) => [r.tid, r.location, r.cluster, r.custody, r.note].some(Boolean)), ...parsed]);
-      slaStatus.textContent = `${parsed.length} baris ditempelkan. Klik Simpan Catatan untuk menyimpan.`;
-    });
-
-    document.getElementById('sla-capture-btn').addEventListener('click', () => {
-      if (!activeSlaContext) return;
-      closeAllNoPopovers();
-      const rows = collectSlaRowsFromTable().filter((r) => [r.tid, r.location, r.cluster, r.custody, r.note].some((v) => String(v || '').trim() !== ''));
-      const scale = 2, margin = 20, lineH = 16, padY = 8;
-      const colW = [42, 68, 78, 220, 140, 130, 95, 410];
-      const tableW = colW.reduce((s, w) => s + w, 0);
-      const headers = ['NO', 'PROYEK', 'TID', 'LOKASI', 'CLUSTER', 'CUSTODY', 'PROBLEM', 'KETERANGAN'];
-
-      const tempCanvas = document.createElement('canvas');
-      const tCtx = tempCanvas.getContext('2d');
-      tCtx.font = '600 11px Arial, sans-serif';
-
-      const prepared = (rows.length ? rows : [{ project: '-', tid: '-', location: 'Belum ada catatan.', cluster: '-', custody: '-', problem: '-', note: '-', active: true }]).map((r, i) => {
-        const vals = [String(i + 1), r.project, r.tid, r.location, r.cluster, r.custody, r.problem, r.note];
-        const wrapped = vals.map((v, ci) => wrapCanvasLines(tCtx, v, colW[ci] - 12));
-        const maxLines = Math.max(...wrapped.map((arr) => arr.length));
-        return { wrapped, h: Math.max(28, maxLines * lineH + padY * 2), empty: !rows.length, active: r.active !== false };
-      });
-
-      const headerBarH = 38, theadH = 28;
-      const logicalW = margin * 2 + tableW;
-      const logicalH = margin * 2 + headerBarH + theadH + prepared.reduce((s, p) => s + p.h, 0);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = logicalW * scale;
-      canvas.height = logicalH * scale;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(scale, scale);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, logicalW, logicalH);
-
-      ctx.fillStyle = '#009fe3';
-      ctx.fillRect(margin, margin, tableW, headerBarH);
-      ctx.strokeStyle = '#64748b';
-      ctx.strokeRect(margin, margin, tableW, headerBarH);
-      ctx.fillStyle = '#071d2c';
-      ctx.font = '800 14px Arial, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      const phaseLabel = activeSlaContext.phase === 'before' ? 'Sebelum Sanggahan' : 'Setelah Sanggahan';
-      ctx.fillText(`${String(activeSlaContext.hour).padStart(2, '0')}.00  |  HARIAN PROBLEM OUT SLA — ${activeSlaContext.dateStr} (${phaseLabel})`, margin + 12, margin + headerBarH / 2);
-
-      let curY = margin + headerBarH;
-      let cx = margin;
-      headers.forEach((h, i) => {
-        ctx.fillStyle = '#b8c6dc';
-        ctx.fillRect(cx, curY, colW[i], theadH);
-        ctx.strokeStyle = '#64748b';
-        ctx.strokeRect(cx, curY, colW[i], theadH);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '700 11px Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(h, cx + colW[i] / 2, curY + theadH / 2);
-        cx += colW[i];
-      });
-      curY += theadH;
-
-      prepared.forEach((row) => {
-        cx = margin;
-        const rowBg = row.empty ? '#ffffff' : (row.active ? '#d8e4bc' : '#ffd9d9');
-        row.wrapped.forEach((lines, ci) => {
-          ctx.fillStyle = rowBg;
-          ctx.fillRect(cx, curY, colW[ci], row.h);
-          ctx.strokeStyle = '#94a3b8';
-          ctx.strokeRect(cx, curY, colW[ci], row.h);
-          ctx.fillStyle = '#0f172a';
-          ctx.font = ci <= 1 ? '700 11px Arial, sans-serif' : '600 11px Arial, sans-serif';
-          const alignCenter = ci <= 2 || ci === 6;
-          ctx.textAlign = alignCenter ? 'center' : 'left';
-          ctx.textBaseline = 'top';
-          lines.forEach((ln, li) => {
-            const tx = alignCenter ? cx + colW[ci] / 2 : cx + 6;
-            ctx.fillText(ln, tx, curY + padY + li * lineH);
-          });
-          cx += colW[ci];
-        });
-        curY += row.h;
-      });
-
-      canvas.toBlob((blob) => {
-        if (blob) downloadBlob(blob, `Problem_Out_SLA_${activeSlaContext.dateStr}_${String(activeSlaContext.hour).padStart(2, '0')}00.png`);
-      }, 'image/png');
-    });
-
-    // --- Staff & Daily Report ---
-    function makeStaffId() { return `petugas-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`; }
-    function normalizeStaffList(list) {
-      if (!Array.isArray(list)) return [];
-      return list.map((item) => typeof item === 'string'
-        ? { id: makeStaffId(), name: item.trim(), active: true }
-        : item && typeof item === 'object' ? { id: String(item.id || makeStaffId()), name: String(item.name || '').trim(), active: item.active !== false } : null
-      ).filter((item) => item && item.name);
-    }
-    function loadStaffDirectory() {
-      try { const s = JSON.parse(localStorage.getItem(staffDirectoryKey) || '{}'); return { admin: normalizeStaffList(s.admin), assmen: normalizeStaffList(s.assmen) }; }
-      catch (e) { return { admin: [], assmen: [] }; }
-    }
-    let staffDirectory = loadStaffDirectory();
     function localDateString(date = new Date()) {
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     }
@@ -1309,23 +729,189 @@
       if (value >= 97) return 'tone-orange';
       return 'tone-red';
     }
-    function monthlyToneHex(value) {
-      if (value === null || Number.isNaN(value)) return { bg: '#ffffff', fg: '#10202e' };
-      if (value === 100) return { bg: '#00b0f0', fg: '#082032' };
-      if (value >= 99.3) return { bg: '#00b050', fg: '#062111' };
-      if (value >= 99) return { bg: '#92d050', fg: '#162e08' };
-      if (value >= 98) return { bg: '#ffff00', fg: '#363600' };
-      if (value >= 97) return { bg: '#ffc000', fg: '#3d2400' };
-      return { bg: '#ff0000', fg: '#ffffff' };
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    function saveStaffDirectory(syncCloud = true) {
-      localStorage.setItem(staffDirectoryKey, JSON.stringify(staffDirectory));
-      if (syncCloud && !isHydratingFromCloud && hasCloudBackend()) {
-        apiPost({ action: 'savePetugas', data: staffDirectory })
-          .then(() => setSyncBadge('Daftar petugas tersinkron ke Google Sheets', '#087e70'))
-          .catch(() => setSyncBadge('Daftar petugas tersimpan lokal', '#b83d3d'));
+
+    // --- SLA Notes Storage ---
+    function slaSlotKey(dateStr, phase, hour) {
+      return `reliability-bg-bekasi-sla-notes-${normalizeDateKey(dateStr)}|${phase}|${String(hour)}`;
+    }
+    function loadSlaNotes(dateStr, phase, hour) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(slaSlotKey(dateStr, phase, hour)) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) { return []; }
+    }
+    function saveSlaNotesLocal(dateStr, phase, hour, rows) {
+      const cleaned = rows.filter((r) => [r.tid, r.location, r.cluster, r.custody, r.problem, r.note].some((v) => String(v || '').trim() !== ''));
+      if (cleaned.length === 0) localStorage.removeItem(slaSlotKey(dateStr, phase, hour));
+      else localStorage.setItem(slaSlotKey(dateStr, phase, hour), JSON.stringify(cleaned));
+      return cleaned;
+    }
+    async function saveSlaNotes(dateStr, phase, hour, rows) {
+      const normDate = normalizeDateKey(dateStr);
+      const slotKey = `${normDate}|${phase}|${String(hour)}`;
+      const cleaned = saveSlaNotesLocal(normDate, phase, hour, rows);
+      if (!supabase || isHydrating) return;
+      setSyncBadge('Menyimpan catatan SLA ke Supabase...', '#1d5f91');
+      await supabase.from('sla_notes').delete().eq('slot_key', slotKey);
+      if (cleaned.length) {
+        const payload = cleaned.map((r, idx) => ({
+          slot_key: slotKey,
+          row_index: idx,
+          date_str: normDate,
+          phase,
+          hour: String(hour),
+          project: r.project || 'ATM',
+          tid: r.tid || '',
+          location: r.location || '',
+          cluster: r.cluster || '',
+          custody: r.custody || '',
+          problem: r.problem || '',
+          note: r.note || '',
+          active: r.active !== false,
+          updated_at: new Date().toISOString()
+        }));
+        const { error } = await supabase.from('sla_notes').insert(payload);
+        if (error) { setSyncBadge(`SLA lokal OK (Supabase error: ${error.message})`, '#b83d3d'); return; }
       }
-      return true;
+      setSyncBadge(`SLA tersimpan ke Supabase (${slotKey})`, '#087e70');
+    }
+    function listMonthSlaNotes(ym) {
+      const prefix = 'reliability-bg-bekasi-sla-notes-';
+      const result = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(prefix)) continue;
+        const [dateStr, phase, hour] = k.slice(prefix.length).split('|');
+        const normDate = normalizeDateKey(dateStr);
+        if (!normDate || !normDate.startsWith(ym + '-')) continue;
+        loadSlaNotes(normDate, phase, hour).forEach((r, idx) => result.push({ dateStr: normDate, phase, hour, no: idx + 1, ...r }));
+      }
+      result.sort((a, b) => `${a.dateStr}|${a.phase}|${String(a.hour).padStart(2, '0')}`.localeCompare(`${b.dateStr}|${b.phase}|${String(b.hour).padStart(2, '0')}`));
+      return result;
+    }
+
+    // --- Modal SLA ---
+    const slaModal = document.getElementById('sla-modal');
+    const slaTbody = document.getElementById('sla-tbody');
+    const slaFilterProject = document.getElementById('sla-filter-project');
+    const slaStatus = document.getElementById('sla-status');
+    let activeSlaContext = null;
+    let selectedSlaRowIndex = -1;
+
+    function closeAllNoPopovers() { document.querySelectorAll('.sla-no-popover').forEach((el) => el.remove()); }
+    document.addEventListener('click', (e) => { if (!e.target.closest('td.no-cell')) closeAllNoPopovers(); });
+    function autoResizeTextarea(el) { el.style.height = 'auto'; el.style.height = `${Math.max(36, el.scrollHeight)}px`; }
+
+    function renderSlaRows(rows) {
+      slaTbody.innerHTML = '';
+      const focusProj = slaFilterProject.checked && activeSlaContext ? activeSlaContext.projectKey.toUpperCase() : '';
+      const displayRows = rows.length ? rows : [{ project: activeSlaContext?.projectKey.toUpperCase() || 'ATM', tid: '', location: '', cluster: '', custody: '', problem: 'OFFLINE', note: '', active: true }];
+      displayRows.forEach((row, idx) => {
+        if (focusProj && String(row.project || '').toUpperCase() !== focusProj) return;
+        const tr = document.createElement('tr');
+        const isActive = row.active !== false;
+        tr.dataset.active = isActive ? 'true' : 'false';
+        tr.classList.add(isActive ? 'sla-row-green' : 'sla-row-red');
+        const tdNo = document.createElement('td'); tdNo.className = 'no-cell'; tdNo.textContent = idx + 1;
+        tdNo.addEventListener('click', (e) => {
+          if (e.target.closest('.sla-no-popover')) return;
+          closeAllNoPopovers(); selectedSlaRowIndex = idx;
+          const pop = document.createElement('div'); pop.className = 'sla-no-popover';
+          const lbl = document.createElement('label'); const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = tr.dataset.active !== 'false';
+          lbl.append(chk, document.createTextNode(chk.checked ? 'Aktif (Hijau)' : 'Tidak Aktif (Merah)'));
+          chk.addEventListener('change', () => {
+            const on = chk.checked; tr.dataset.active = on ? 'true' : 'false';
+            tr.classList.toggle('sla-row-green', on); tr.classList.toggle('sla-row-red', !on);
+            lbl.lastChild.textContent = on ? 'Aktif (Hijau)' : 'Tidak Aktif (Merah)';
+          });
+          const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.textContent = 'Hapus Baris Ini';
+          delBtn.addEventListener('click', () => { const cur = collectSlaRowsFromTable(); cur.splice(idx, 1); renderSlaRows(cur); });
+          pop.append(lbl, delBtn); tdNo.appendChild(pop);
+        });
+        tr.appendChild(tdNo);
+        const tdProj = document.createElement('td'); const selProj = document.createElement('select');
+        ['ATM', 'CRM', 'JALIN'].forEach((p) => { const o = document.createElement('option'); o.value = p; o.textContent = p; if ((row.project || 'ATM').toUpperCase() === p) o.selected = true; selProj.appendChild(o); });
+        tdProj.appendChild(selProj); tr.appendChild(tdProj);
+        const makeInp = (val, ph) => { const td = document.createElement('td'); const inp = document.createElement('input'); inp.value = val || ''; inp.placeholder = ph; td.appendChild(inp); return { td, inp }; };
+        const cTid = makeInp(row.tid, 'TID'), cLoc = makeInp(row.location, 'Lokasi'), cClu = makeInp(row.cluster, 'Cluster'), cCus = makeInp(row.custody, 'Custody'), cPrb = makeInp(row.problem, 'OFFLINE / DF');
+        const tdNote = document.createElement('td'); const taNote = document.createElement('textarea'); taNote.className = 'sla-note-input'; taNote.rows = 1; taNote.value = row.note || '';
+        taNote.addEventListener('input', () => autoResizeTextarea(taNote)); tdNote.appendChild(taNote);
+        tr.append(cTid.td, cLoc.td, cClu.td, cCus.td, cPrb.td, tdNote); slaTbody.appendChild(tr);
+        requestAnimationFrame(() => autoResizeTextarea(taNote));
+      });
+    }
+    function collectSlaRowsFromTable() {
+      const existing = activeSlaContext ? loadSlaNotes(activeSlaContext.dateStr, activeSlaContext.phase, activeSlaContext.hour) : [];
+      const focusProj = slaFilterProject.checked && activeSlaContext ? activeSlaContext.projectKey.toUpperCase() : '';
+      const tableRows = Array.from(slaTbody.querySelectorAll('tr')).map((tr) => {
+        const sel = tr.querySelector('select'), inps = tr.querySelectorAll('input:not([type="checkbox"])'), ta = tr.querySelector('textarea');
+        return { project: sel?.value || 'ATM', tid: inps[0]?.value.trim() || '', location: inps[1]?.value.trim() || '', cluster: inps[2]?.value.trim() || '', custody: inps[3]?.value.trim() || '', problem: inps[4]?.value.trim() || '', note: ta?.value.trim() || '', active: tr.dataset.active !== 'false' };
+      });
+      if (!focusProj) return tableRows;
+      return [...existing.filter((r) => String(r.project || '').toUpperCase() !== focusProj), ...tableRows];
+    }
+    function openSlaModal({ dateStr, phase, hour, projectKey, value }) {
+      activeSlaContext = { dateStr, phase, hour, projectKey, value };
+      selectedSlaRowIndex = -1; slaFilterProject.checked = false;
+      document.getElementById('sla-slot-hour').textContent = `${String(hour).padStart(2, '0')}.00`;
+      document.getElementById('sla-modal-title').textContent = `HARIAN PROBLEM OUT SLA — ${dateStr} (${phase === 'before' ? 'Sebelum Sanggahan' : 'Setelah Sanggahan'})`;
+      document.getElementById('sla-slot-meta').textContent = `Dipicu dari ${projectKey.toUpperCase()} (${value.toFixed(2).replace('.', ',')}%)`;
+      slaStatus.textContent = ''; document.getElementById('sla-paste-input').value = '';
+      renderSlaRows(loadSlaNotes(dateStr, phase, hour)); slaModal.hidden = false;
+    }
+    document.getElementById('sla-close-btn').addEventListener('click', () => { closeAllNoPopovers(); slaModal.hidden = true; });
+    slaModal.addEventListener('click', (e) => { if (e.target === slaModal) { closeAllNoPopovers(); slaModal.hidden = true; } });
+    slaFilterProject.addEventListener('change', () => activeSlaContext && renderSlaRows(loadSlaNotes(activeSlaContext.dateStr, activeSlaContext.phase, activeSlaContext.hour)));
+    document.getElementById('sla-add-row-btn').addEventListener('click', () => { const cur = collectSlaRowsFromTable(); cur.push({ project: activeSlaContext?.projectKey.toUpperCase() || 'ATM', tid: '', location: '', cluster: '', custody: '', problem: 'OFFLINE', note: '', active: true }); renderSlaRows(cur); });
+    document.getElementById('sla-delete-row-btn').addEventListener('click', () => { const cur = collectSlaRowsFromTable(); if (!cur.length) return; cur.splice(selectedSlaRowIndex >= 0 ? selectedSlaRowIndex : cur.length - 1, 1); selectedSlaRowIndex = -1; renderSlaRows(cur); });
+    document.getElementById('sla-save-btn').addEventListener('click', async () => {
+      if (!activeSlaContext) return;
+      await saveSlaNotes(activeSlaContext.dateStr, activeSlaContext.phase, activeSlaContext.hour, collectSlaRowsFromTable());
+      slaStatus.textContent = 'Catatan tersimpan ke Supabase & bulanan.';
+      Object.values(monthlyDashboards).forEach((d) => d.render());
+    });
+    document.getElementById('sla-clear-btn').addEventListener('click', async () => {
+      if (!activeSlaContext) return;
+      const { dateStr, phase, hour } = activeSlaContext;
+      await saveSlaNotes(dateStr, phase, hour, []);
+      renderSlaRows([]); slaStatus.textContent = 'Catatan dihapus.';
+      Object.values(monthlyDashboards).forEach((d) => d.render());
+    });
+    document.getElementById('sla-apply-paste-btn').addEventListener('click', () => {
+      const text = document.getElementById('sla-paste-input').value.trim(); if (!text) return;
+      const parsed = text.split(/\r?\n/).map((line) => {
+        const cols = line.split('\t'), firstUpper = (cols[0] || '').trim().toUpperCase(), hasProj = ['ATM', 'CRM', 'JALIN'].includes(firstUpper), off = hasProj ? 1 : 0;
+        return { project: hasProj ? firstUpper : (activeSlaContext?.projectKey.toUpperCase() || 'ATM'), tid: (cols[off] || '').trim(), location: (cols[off + 1] || '').trim(), cluster: (cols[off + 2] || '').trim(), custody: (cols[off + 3] || '').trim(), problem: (cols[off + 4] || 'OFFLINE').trim(), note: (cols[off + 5] || '').trim(), active: true };
+      });
+      renderSlaRows([...collectSlaRowsFromTable().filter((r) => [r.tid, r.location, r.cluster, r.custody, r.note].some(Boolean)), ...parsed]);
+    });
+
+    // --- Staff & Daily Report ---
+    function makeStaffId() { return `petugas-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`; }
+    function normalizeStaffList(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map((item) => typeof item === 'string' ? { id: makeStaffId(), name: item.trim(), active: true } : item && typeof item === 'object' ? { id: String(item.id || makeStaffId()), name: String(item.name || '').trim(), active: item.active !== false } : null).filter((item) => item && item.name);
+    }
+    function loadStaffDirectory() {
+      try { const s = JSON.parse(localStorage.getItem(staffDirectoryKey) || '{}'); return { admin: normalizeStaffList(s.admin), assmen: normalizeStaffList(s.assmen) }; }
+      catch (e) { return { admin: [], assmen: [] }; }
+    }
+    let staffDirectory = loadStaffDirectory();
+
+    async function saveStaffDirectory(syncCloud = true) {
+      localStorage.setItem(staffDirectoryKey, JSON.stringify(staffDirectory));
+      if (!syncCloud || isHydrating || !supabase) return;
+      const rows = [];
+      ['admin', 'assmen'].forEach((grp) => (staffDirectory[grp] || []).forEach((p) => rows.push({ id: p.id, group_name: grp, name: p.name, active: p.active !== false, updated_at: new Date().toISOString() })));
+      await supabase.from('petugas').delete().neq('id', '');
+      if (rows.length) await supabase.from('petugas').upsert(rows, { onConflict: 'id' });
+      setSyncBadge('Daftar petugas tersinkron ke Supabase', '#087e70');
     }
     function refreshStaffSelects() {
       document.querySelectorAll('select.staff-input').forEach((select) => {
@@ -1352,20 +938,20 @@
           const row = document.createElement('div'); row.className = 'staff-setting-row';
           const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'settings-name-input'; inp.value = person.name;
           const saveBtn = document.createElement('button'); saveBtn.type = 'button'; saveBtn.className = 'settings-action secondary'; saveBtn.textContent = 'Ubah';
-          saveBtn.addEventListener('click', () => { if (!inp.value.trim()) return; person.name = inp.value.trim(); saveStaffDirectory(true); refreshStaffSelects(); renderStaffSettings(); settingsStatus.textContent = 'Diperbarui.'; });
+          saveBtn.addEventListener('click', async () => { if (!inp.value.trim()) return; person.name = inp.value.trim(); await saveStaffDirectory(true); refreshStaffSelects(); renderStaffSettings(); settingsStatus.textContent = 'Diperbarui.'; });
           const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'settings-action delete'; delBtn.textContent = 'Hapus';
-          delBtn.addEventListener('click', () => { person.active = false; saveStaffDirectory(true); refreshStaffSelects(); renderStaffSettings(); });
+          delBtn.addEventListener('click', async () => { person.active = false; await saveStaffDirectory(true); refreshStaffSelects(); renderStaffSettings(); });
           row.append(inp, saveBtn, delBtn); list.appendChild(row);
         });
       });
     }
     document.querySelectorAll('.staff-add-form').forEach((form) => {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const group = form.dataset.staffGroup, inp = form.elements['staff-name'];
         if (!inp.value.trim()) return;
         staffDirectory[group].push({ id: makeStaffId(), name: inp.value.trim(), active: true });
-        saveStaffDirectory(true); refreshStaffSelects(); renderStaffSettings(); form.reset();
+        await saveStaffDirectory(true); refreshStaffSelects(); renderStaffSettings(); form.reset();
       });
     });
     renderStaffSettings();
@@ -1376,11 +962,9 @@
         const tCell = document.createElement('td'); tCell.className = 'time-cell'; tCell.textContent = time; row.appendChild(tCell);
         projects.forEach((project) => {
           project.phases.forEach((phase, idx) => {
-            const cell = document.createElement('td'); cell.className = 'project-data-cell';
-            if (idx === 0) cell.classList.add('project-first-column');
+            const cell = document.createElement('td'); cell.className = 'project-data-cell'; if (idx === 0) cell.classList.add('project-first-column');
             const wrap = document.createElement('div'); wrap.className = 'percent-wrap';
-            const inp = document.createElement('input');
-            inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '00'; inp.className = 'percent-input';
+            const inp = document.createElement('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '00'; inp.className = 'percent-input';
             inp.dataset.field = `${time}|${project.key}_${phase.key}`;
             if (phase.key === 'before') inp.dataset.legacyField = `${time}|${project.key}`;
             const sign = document.createElement('span'); sign.className = 'percent-sign'; sign.textContent = '%';
@@ -1430,21 +1014,12 @@
       }
       const sorted = Array.from(dates).filter(Boolean).sort().reverse();
       historyChips.innerHTML = '';
-      if (!sorted.length) {
-        historyChips.innerHTML = '<span style="font-size:.8rem;color:var(--muted);">Belum ada tanggal tersimpan.</span>';
-        return;
-      }
+      if (!sorted.length) { historyChips.innerHTML = '<span style="font-size:.8rem;color:var(--muted);">Belum ada tanggal tersimpan.</span>'; return; }
       sorted.slice(0, 31).forEach((d) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = d;
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = d;
         const isActive = d === activeDate;
         btn.style.cssText = `padding:5px 10px;border-radius:999px;border:1px solid ${isActive ? 'var(--navy)' : '#cbd8e2'};background:${isActive ? 'var(--navy)' : '#fff'};color:${isActive ? '#fff' : 'var(--ink)'};font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;`;
-        btn.addEventListener('click', async () => {
-          reportDate.value = d;
-          loadReport();
-          await syncMonthFromCloud(d.slice(0, 7), true);
-        });
+        btn.addEventListener('click', async () => { reportDate.value = d; loadReport(); await syncMonthFromCloud(d.slice(0, 7), true); });
         historyChips.appendChild(btn);
       });
     }
@@ -1465,8 +1040,8 @@
       renderHistoryChips(reportDate.value);
     }
 
-    function saveReport() {
-      if (isHydratingFromCloud) return;
+    async function saveReport() {
+      if (isHydrating) return;
       const dateStr = normalizeDateKey(reportDate.value);
       if (!dateStr) return;
       const data = {};
@@ -1476,134 +1051,111 @@
       syncAllMonthlyToDate(dateStr);
       renderHistoryChips(dateStr);
 
-      if (hasCloudBackend()) {
-        setSyncBadge(`Menyimpan ${dateStr} ke Google Sheets...`, '#1d5f91');
-        apiPost({ action: 'saveDaily', date: dateStr, data })
-          .then(() => {
-            cloudDatesCache.add(dateStr);
-            renderHistoryChips(normalizeDateKey(reportDate.value));
-            setSyncBadge(`Tersimpan ke Sheet (${dateStr}) • ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`, '#087e70');
-          })
-          .catch((err) => setSyncBadge(`Gagal kirim ke Sheet (tersimpan lokal): ${err.message}`, '#b83d3d'));
+      if (!supabase) { setSyncBadge('Mode lokal saja (isi SUPABASE_ANON_KEY di index.html)', '#b83d3d'); return; }
+      setSyncBadge(`Menyimpan ${dateStr} ke Supabase...`, '#1d5f91');
+      const { error } = await supabase.from('harian_laporan').upsert({ date_str: dateStr, updated_at: new Date().toISOString(), payload_json: data }, { onConflict: 'date_str' });
+      if (error) setSyncBadge(`Gagal kirim ke Supabase (lokal OK): ${error.message}`, '#b83d3d');
+      else {
+        cloudDatesCache.add(dateStr);
+        renderHistoryChips(normalizeDateKey(reportDate.value));
+        setSyncBadge(`Tersimpan ke Supabase (${dateStr}) • ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`, '#087e70');
       }
     }
 
     async function syncMonthFromCloud(ym, reloadCurrentDate = false) {
-      if (!hasCloudBackend() || !/^\d{4}-\d{2}$/.test(ym)) {
-        renderHistoryChips(reportDate.value);
-        return;
-      }
-      if (isSyncingMonth) return;
-      isSyncingMonth = true;
+      if (!supabase || !/^\d{4}-\d{2}$/.test(ym)) { renderHistoryChips(reportDate.value); return; }
+      if (isSyncing) return;
+      isSyncing = true;
       if (refreshCloudBtn) refreshCloudBtn.disabled = true;
       try {
-        setSyncBadge(`Menarik data bulan ${ym} dari Google Sheets...`, '#1d5f91');
-        const [monthRes, datesRes] = await Promise.all([
-          apiGet({ action: 'getMonth', ym }),
-          apiGet({ action: 'getAllDates' }).catch(() => null)
+        setSyncBadge(`Menarik data bulan ${ym} dari Supabase...`, '#1d5f91');
+        const [hRes, sRes, kRes, pRes, allDatesRes] = await Promise.all([
+          supabase.from('harian_laporan').select('date_str,payload_json').like('date_str', `${ym}-%`),
+          supabase.from('sla_notes').select('*').like('date_str', `${ym}-%`).order('row_index', { ascending: true }),
+          supabase.from('kelolaan').select('*').eq('id', 'MAIN').maybeSingle(),
+          supabase.from('petugas').select('*'),
+          supabase.from('harian_laporan').select('date_str')
         ]);
-        if (!monthRes || !monthRes.ok) throw new Error(monthRes?.error || 'Respon tidak valid');
+        if (hRes.error) throw hRes.error;
 
-        if (datesRes && Array.isArray(datesRes.dates)) {
+        if (allDatesRes.data) {
           cloudDatesCache.clear();
-          datesRes.dates.forEach((d) => {
-            const norm = normalizeDateKey(d);
-            if (norm) cloudDatesCache.add(norm);
-          });
+          allDatesRes.data.forEach((r) => { const d = normalizeDateKey(r.date_str); if (d) cloudDatesCache.add(d); });
         }
 
-        isHydratingFromCloud = true;
-        Object.entries(monthRes.daily || {}).forEach(([dateStr, payload]) => {
-          const norm = normalizeDateKey(dateStr);
-          if (!norm) return;
-          cloudDatesCache.add(norm);
-          localStorage.setItem(storageKey(norm), JSON.stringify(payload || {}));
+        isHydrating = true;
+        (hRes.data || []).forEach((r) => {
+          const d = normalizeDateKey(r.date_str);
+          if (!d) return;
+          cloudDatesCache.add(d);
+          localStorage.setItem(storageKey(d), JSON.stringify(r.payload_json || {}));
         });
 
-        Object.entries(monthRes.sla || {}).forEach(([slotKey, rows]) => {
-          const storageK = `reliability-bg-bekasi-sla-notes-${slotKey}`;
-          if (Array.isArray(rows) && rows.length) localStorage.setItem(storageK, JSON.stringify(rows));
-          else localStorage.removeItem(storageK);
+        const slaGrouped = {};
+        (sRes.data || []).forEach((r) => {
+          if (!slaGrouped[r.slot_key]) slaGrouped[r.slot_key] = [];
+          slaGrouped[r.slot_key].push({ project: r.project, tid: r.tid, location: r.location, cluster: r.cluster, custody: r.custody, problem: r.problem, note: r.note, active: r.active !== false });
         });
+        Object.entries(slaGrouped).forEach(([slotKey, rows]) => localStorage.setItem(`reliability-bg-bekasi-sla-notes-${slotKey}`, JSON.stringify(rows)));
 
-        if (monthRes.kelolaan) {
-          localStorage.setItem(kelolaanStorageKey, JSON.stringify(monthRes.kelolaan));
-          qtyAtm.value = monthRes.kelolaan.atm ?? 0;
-          qtyCrm.value = monthRes.kelolaan.crm ?? 0;
-          qtyJalin.value = monthRes.kelolaan.jalin ?? 0;
-          simAtm.value = monthRes.kelolaan.simAtm ?? 99;
-          simCrm.value = monthRes.kelolaan.simCrm ?? 99;
-          simJalin.value = monthRes.kelolaan.simJalin ?? 99;
+        if (kRes.data) {
+          const payload = { atm: kRes.data.atm ?? 0, crm: kRes.data.crm ?? 0, jalin: kRes.data.jalin ?? 0, simAtm: kRes.data.sim_atm ?? 99, simCrm: kRes.data.sim_crm ?? 99, simJalin: kRes.data.sim_jalin ?? 99 };
+          localStorage.setItem(kelolaanStorageKey, JSON.stringify(payload));
+          qtyAtm.value = payload.atm; qtyCrm.value = payload.crm; qtyJalin.value = payload.jalin;
+          simAtm.value = payload.simAtm; simCrm.value = payload.simCrm; simJalin.value = payload.simJalin;
           recalcKelolaan(false, false);
         }
 
-        if (monthRes.petugas && (monthRes.petugas.admin?.length || monthRes.petugas.assmen?.length)) {
-          staffDirectory = {
-            admin: normalizeStaffList(monthRes.petugas.admin),
-            assmen: normalizeStaffList(monthRes.petugas.assmen)
-          };
-          saveStaffDirectory(false);
+        if (pRes.data && pRes.data.length) {
+          const nextDir = { admin: [], assmen: [] };
+          pRes.data.forEach((r) => { if (nextDir[r.group_name]) nextDir[r.group_name].push({ id: r.id, name: r.name, active: r.active !== false }); });
+          staffDirectory = { admin: normalizeStaffList(nextDir.admin), assmen: normalizeStaffList(nextDir.assmen) };
+          await saveStaffDirectory(false);
           refreshStaffSelects();
           renderStaffSettings();
         }
-        isHydratingFromCloud = false;
+        isHydrating = false;
 
         if (reloadCurrentDate) loadReport();
         Object.values(monthlyDashboards).forEach((d) => d.render());
         renderHistoryChips(reportDate.value);
-        setSyncBadge(`Tersinkron dengan Google Sheets (${ym}) • ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`, '#087e70');
+        setSyncBadge(`Tersinkron dengan Supabase (${ym}) • ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`, '#087e70');
       } catch (err) {
-        isHydratingFromCloud = false;
+        isHydrating = false;
         renderHistoryChips(reportDate.value);
-        setSyncBadge(`Offline / gagal tarik Sheet (pakai cache lokal): ${err.message}`, '#b83d3d');
+        setSyncBadge(`Gagal tarik Supabase (pakai cache lokal): ${err.message}`, '#b83d3d');
       } finally {
-        isSyncingMonth = false;
+        isSyncing = false;
         if (refreshCloudBtn) refreshCloudBtn.disabled = false;
       }
     }
 
-    function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveReport, 350); }
-    function downloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
+    function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveReport, 250); }
 
     buildTable();
     reportDate.value = localDateString();
     reportRows.addEventListener('input', (e) => { if (e.target.classList.contains('percent-input')) applyColor(e.target); queueSave(); });
     reportRows.addEventListener('change', (e) => { if (e.target instanceof HTMLSelectElement) queueSave(); });
     reportRows.addEventListener('focusout', (e) => {
-      const inp = e.target;
-      if (!inp.classList.contains('percent-input')) return;
+      const inp = e.target; if (!inp.classList.contains('percent-input')) return;
       const p = parsePercent(inp.value);
       if (p !== null && !Number.isNaN(p)) { inp.value = p.toFixed(2).replace('.', ','); applyColor(inp); queueSave(); }
     });
-    reportDate.addEventListener('change', () => {
-      loadReport();
-      syncMonthFromCloud(reportDate.value.slice(0, 7), true);
-    });
+    reportDate.addEventListener('change', () => { loadReport(); syncMonthFromCloud(reportDate.value.slice(0, 7), true); });
     refreshCloudBtn?.addEventListener('click', () => syncMonthFromCloud(reportDate.value.slice(0, 7), true));
 
     downloadButton.addEventListener('click', () => {
       const rows = [['Tanggal', 'Jam', 'ATM Sebelum', 'ATM Setelah', 'CRM Sebelum', 'CRM Setelah', 'JALIN Sebelum', 'JALIN Setelah']];
-      timeSlots.forEach((t) => {
-        const get = (k) => document.querySelector(`[data-field="${t}|${k}"]`)?.value || '';
-        rows.push([reportDate.value, t, get('atm_before'), get('atm_after'), get('crm_before'), get('crm_after'), get('jalin_before'), get('jalin_after')]);
-      });
+      timeSlots.forEach((t) => { const get = (k) => document.querySelector(`[data-field="${t}|${k}"]`)?.value || ''; rows.push([reportDate.value, t, get('atm_before'), get('atm_after'), get('crm_before'), get('crm_after'), get('jalin_before'), get('jalin_after')]); });
       downloadBlob(new Blob(['\ufeff' + rows.map((r) => r.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `Laporan_${reportDate.value}.csv`);
     });
 
     captureButton.addEventListener('click', () => {
-      const c = document.createElement('canvas'); c.width = 1200; c.height = 560;
-      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#12304a'; ctx.font = 'bold 20px Arial';
+      const c = document.createElement('canvas'); c.width = 1200; c.height = 560; const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#12304a'; ctx.font = 'bold 20px Arial';
       ctx.fillText(`LAPORAN HARIAN RELIABILITY BG BEKASI — ${reportDate.value}`, 24, 38);
       timeSlots.forEach((t, i) => {
-        const y = 78 + i * 54;
-        ctx.fillStyle = '#f2f5f8'; ctx.fillRect(24, y, 1150, 46);
-        ctx.fillStyle = '#12304a'; ctx.font = 'bold 14px Arial';
+        const y = 78 + i * 54; ctx.fillStyle = '#f2f5f8'; ctx.fillRect(24, y, 1150, 46); ctx.fillStyle = '#12304a'; ctx.font = 'bold 14px Arial';
         const get = (k) => document.querySelector(`[data-field="${t}|${k}"]`)?.value || '-';
         ctx.fillText(`${t} | ATM: ${get('atm_before')}% / ${get('atm_after')}% | CRM: ${get('crm_before')}% / ${get('crm_after')}% | JALIN: ${get('jalin_before')}% / ${get('jalin_after')}%`, 36, y + 28);
       });
@@ -1613,58 +1165,40 @@
     function setupMonthlyProjectDashboard(projectKey, projectTitle) {
       const monthPicker = document.getElementById(`${projectKey}-month-picker`);
       const exportCsvBtn = document.getElementById(`${projectKey}-export-csv`);
-      const capturePngBtn = document.getElementById(`${projectKey}-capture-png`);
       const statusEl = document.getElementById(`${projectKey}-save-status`);
-
-      const headerThemes = {
-        atm: { leftBg: '#009fe3', leftFg: '#071d2c', dayBg: '#00a8ea', dayFg: '#071d2c', titleColor: '#0b2438' },
-        crm: { leftBg: '#0b4f9c', leftFg: '#fff', dayBg: '#c49a6c', dayFg: '#2b1d0e', titleColor: '#0b4f9c' },
-        jalin: { leftBg: '#0b4f9c', leftFg: '#fff', dayBg: '#c8102e', dayFg: '#fff', titleColor: '#b01028' }
-      };
-
       const phasesConfig = [
         { phase: 'before', label: 'SEBELUM SANGGAHAN', titleEl: document.getElementById(`${projectKey}-monthly-title-before`), theadEl: document.getElementById(`${projectKey}-monthly-thead-before`), tbodyEl: document.getElementById(`${projectKey}-monthly-tbody-before`) },
         { phase: 'after', label: 'SETELAH SANGGAHAN', titleEl: document.getElementById(`${projectKey}-monthly-title-after`), theadEl: document.getElementById(`${projectKey}-monthly-thead-after`), tbodyEl: document.getElementById(`${projectKey}-monthly-tbody-after`) }
       ];
-
       const getDailyVal = (ym, day, timeIdx, phase) => {
         const dayStr = String(day).padStart(2, '0');
         try {
           const daily = JSON.parse(localStorage.getItem(storageKey(`${ym}-${dayStr}`)) || '{}');
           const t = timeSlots[timeIdx];
-          const primary = daily[`${t}|${projectKey}_${phase}`];
-          if (primary !== undefined && primary !== '') return primary;
-          if (phase === 'before' && daily[`${t}|${projectKey}`]) return daily[`${t}|${projectKey}`];
-        } catch (e) {}
-        return '';
+          return daily[`${t}|${projectKey}_${phase}`] ?? (phase === 'before' ? daily[`${t}|${projectKey}`] : '') ?? '';
+        } catch (e) { return ''; }
       };
-
       function render() {
         const ym = monthPicker.value || localDateString().slice(0, 7);
         const [year, month] = ym.split('-').map(Number);
         const days = getDaysInMonth(ym);
         const dailyAvgs = { before: {}, after: {} };
-
         phasesConfig.forEach((cfg) => {
           cfg.titleEl.textContent = `REPORT PERFORMANCE RELIABILITY ${projectTitle} ${monthNamesId[month - 1]} ${year} CABANG BEKASI — ${cfg.label}`;
           cfg.theadEl.innerHTML = '';
-
           const trTop = document.createElement('tr');
           const thLock = document.createElement('th'); thLock.className = 'sticky-col monthly-top-left'; thLock.textContent = 'Lock';
-          const thGroup = document.createElement('th'); thGroup.className = 'monthly-top-group'; thGroup.colSpan = days; thGroup.textContent = `Reliability ${projectTitle} BGI Bekasi (%) — ${cfg.label} (Klik < 100% untuk Alasan)`;
+          const thGroup = document.createElement('th'); thGroup.className = 'monthly-top-group'; thGroup.colSpan = days; thGroup.textContent = `Reliability ${projectTitle} BGI Bekasi (%) — ${cfg.label}`;
           trTop.append(thLock, thGroup);
-
           const trDays = document.createElement('tr');
           const thHour = document.createElement('th'); thHour.className = 'sticky-col monthly-hour-head'; thHour.textContent = 'Hour'; trDays.appendChild(thHour);
           for (let d = 1; d <= days; d++) { const th = document.createElement('th'); th.className = 'monthly-day-head'; th.textContent = d; trDays.appendChild(th); }
           cfg.theadEl.append(trTop, trDays);
-
           cfg.tbodyEl.innerHTML = '';
           const cellMatrix = {};
           shortHours.forEach((hr, tIdx) => {
             const tr = document.createElement('tr');
             const tdLbl = document.createElement('td'); tdLbl.className = 'sticky-col monthly-hour-label'; tdLbl.textContent = hr; tr.appendChild(tdLbl);
-
             for (let d = 1; d <= days; d++) {
               const td = document.createElement('td'); td.className = 'monthly-cell';
               const dateStr = `${ym}-${String(d).padStart(2, '0')}`;
@@ -1672,51 +1206,28 @@
               const parsed = parsePercent(raw);
               const notes = loadSlaNotes(dateStr, cfg.phase, hr);
               if (notes.length) td.classList.add('has-note');
-
               if (parsed !== null && !Number.isNaN(parsed)) {
-                const shown = parsed.toFixed(2).replace('.', ',');
-                cellMatrix[`${d}|${hr}`] = parsed;
-                td.textContent = shown;
-                const tone = monthlyToneClass(parsed);
-                if (tone) td.classList.add(tone);
-
-                if (parsed < 100) {
-                  td.classList.add('can-note');
-                  td.title = `Klik untuk mengisi alasan Out SLA (${notes.length} catatan)`;
-                  td.addEventListener('click', () => openSlaModal({ dateStr, phase: cfg.phase, hour: hr, projectKey, value: parsed }));
-                } else {
-                  td.title = 'Target 100% tercapai (form alasan tidak aktif)';
-                }
-              } else {
-                cellMatrix[`${d}|${hr}`] = null;
-                td.textContent = raw || '';
-              }
+                cellMatrix[`${d}|${hr}`] = parsed; td.textContent = parsed.toFixed(2).replace('.', ',');
+                const tone = monthlyToneClass(parsed); if (tone) td.classList.add(tone);
+                if (parsed < 100) { td.classList.add('can-note'); td.addEventListener('click', () => openSlaModal({ dateStr, phase: cfg.phase, hour: hr, projectKey, value: parsed })); }
+              } else { cellMatrix[`${d}|${hr}`] = null; td.textContent = raw || ''; }
               tr.appendChild(td);
             }
             cfg.tbodyEl.appendChild(tr);
           });
-
-          const trSpacer = document.createElement('tr'); trSpacer.className = 'spacer-row';
-          const tdSp = document.createElement('td'); tdSp.colSpan = days + 1; trSpacer.appendChild(tdSp);
-          cfg.tbodyEl.appendChild(trSpacer);
-
+          const trSpacer = document.createElement('tr'); trSpacer.className = 'spacer-row'; const tdSp = document.createElement('td'); tdSp.colSpan = days + 1; trSpacer.appendChild(tdSp); cfg.tbodyEl.appendChild(trSpacer);
           const trH = document.createElement('tr'); trH.className = 'summary-harian';
           const trS = document.createElement('tr'); trS.className = 'summary-sanggah';
           const trB = document.createElement('tr'); trB.className = 'summary-bulanan';
-          trH.innerHTML = '<td class="sticky-col">Harian</td>';
-          trS.innerHTML = '<td class="sticky-col">Sanggah</td>';
-          trB.innerHTML = '<td class="sticky-col">Bulanan</td>';
-
+          trH.innerHTML = '<td class="sticky-col">Harian</td>'; trS.innerHTML = '<td class="sticky-col">Sanggah</td>'; trB.innerHTML = '<td class="sticky-col">Bulanan</td>';
           let runSum = 0, runCnt = 0;
           for (let d = 1; d <= days; d++) {
             let sum = 0, cnt = 0;
             shortHours.forEach((hr) => { const v = cellMatrix[`${d}|${hr}`]; if (v !== null) { sum += v; cnt++; } });
-            const avg = cnt ? sum / cnt : null;
-            dailyAvgs[cfg.phase][d] = avg;
-
-            const tdH = document.createElement('td'); tdH.dataset.summaryHarian = d; tdH.textContent = avg !== null ? avg.toFixed(2).replace('.', ',') : ''; trH.appendChild(tdH);
+            const avg = cnt ? sum / cnt : null; dailyAvgs[cfg.phase][d] = avg;
+            const tdH = document.createElement('td'); tdH.textContent = avg !== null ? avg.toFixed(2).replace('.', ',') : ''; trH.appendChild(tdH);
             const tdS = document.createElement('td'); tdS.dataset.sanggahDay = d; tdS.textContent = cfg.phase === 'after' ? '' : '—'; trS.appendChild(tdS);
-            const tdB = document.createElement('td'); tdB.className = 'summary-val'; tdB.dataset.summaryBulanan = d;
+            const tdB = document.createElement('td'); tdB.className = 'summary-val';
             if (avg !== null) { runSum += avg; runCnt++; }
             const cum = runCnt ? runSum / runCnt : null;
             if (cum !== null) { tdB.textContent = cum.toFixed(2).replace('.', ','); const tone = monthlyToneClass(cum); if (tone) tdB.classList.add(tone); }
@@ -1724,149 +1235,24 @@
           }
           cfg.tbodyEl.append(trH, trS, trB);
         });
-
         const afterTbody = phasesConfig[1].tbodyEl;
         for (let d = 1; d <= days; d++) {
-          const tdS = afterTbody.querySelector(`td[data-sanggah-day="${d}"]`);
-          const b = dailyAvgs.before[d], a = dailyAvgs.after[d];
-          if (!tdS) continue;
-          if (b !== null && a !== null) {
-            const diff = a - b;
-            tdS.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(2).replace('.', ',')}%`;
+          const tdS = afterTbody.querySelector(`td[data-sanggah-day="${d}"]`); const b = dailyAvgs.before[d], a = dailyAvgs.after[d];
+          if (tdS && b !== null && a !== null) {
+            const diff = a - b; tdS.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(2).replace('.', ',')}%`;
             tdS.className = diff > 0.0001 ? 'sanggah-up' : diff < -0.0001 ? 'sanggah-down' : 'sanggah-flat';
           }
         }
         statusEl.textContent = `Read-only • Catatan Out SLA bulan ${ym}: ${listMonthSlaNotes(ym).length} baris.`;
       }
-
-      function capturePng() {
-        capturePngBtn.disabled = true;
-        const ym = monthPicker.value || localDateString().slice(0, 7);
-        const [year, month] = ym.split('-').map(Number);
-        const days = getDaysInMonth(ym);
-        const theme = headerThemes[projectKey] || headerThemes.atm;
-        const notesList = listMonthSlaNotes(ym);
-
-        const scale = 2, margin = 20, colHourW = 58, colDayW = 42, tableW = colHourW + days * colDayW;
-        const rowH = 22, headerH = 22, bannerH = 44, blockGap = 20;
-        const blockH = bannerH + headerH * 2 + shortHours.length * rowH + 8 + rowH * 3;
-        const logicalW = margin * 2 + Math.max(tableW, 1120);
-        const cols = [95, 62, 75, 220, 130, 120, 85, logicalW - margin * 2 - 782];
-
-        const tempCanvas = document.createElement('canvas');
-        const tCtx = tempCanvas.getContext('2d');
-        tCtx.font = '600 9.5px Arial, sans-serif';
-
-        const preparedNotes = (notesList.length ? notesList : [{ dateStr: '-', project: '-', tid: '-', location: 'Tidak ada catatan Problem Out SLA pada bulan ini.', cluster: '-', custody: '-', problem: '-', note: '-', active: true }]).map((n) => {
-          const vals = [n.dateStr === '-' ? '-' : `${n.dateStr.slice(8, 10)} (${n.hour}.00)`, n.project, n.tid, n.location, n.cluster, n.custody, n.problem, n.note];
-          const wrapped = vals.map((v, ci) => wrapCanvasLines(tCtx, v, cols[ci] - 10));
-          const maxLines = Math.max(...wrapped.map((arr) => arr.length));
-          return { wrapped, h: Math.max(24, maxLines * 14 + 8), empty: !notesList.length, active: n.active !== false };
-        });
-
-        const notesH = 52 + preparedNotes.reduce((s, p) => s + p.h, 0) + 20;
-        const logicalH = margin * 2 + blockH * 2 + blockGap + notesH;
-
-        const canvas = document.createElement('canvas'); canvas.width = logicalW * scale; canvas.height = logicalH * scale;
-        const ctx = canvas.getContext('2d'); ctx.scale(scale, scale);
-        ctx.fillStyle = '#f4f7fb'; ctx.fillRect(0, 0, logicalW, logicalH);
-
-        const drawBox = (x, y, w, h, text, bg, fg = '#111', font = '700 10px Arial, sans-serif') => {
-          ctx.fillStyle = bg; ctx.fillRect(x, y, w, h);
-          ctx.strokeStyle = '#b8c6d4'; ctx.lineWidth = 0.8; ctx.strokeRect(x, y, w, h);
-          ctx.fillStyle = fg; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(String(text ?? ''), x + w / 2, y + h / 2, w - 4);
-        };
-
-        let curY = margin;
-        phasesConfig.forEach((cfg) => {
-          ctx.fillStyle = '#fff'; ctx.fillRect(margin, curY, tableW, bannerH); ctx.strokeRect(margin, curY, tableW, bannerH);
-          ctx.fillStyle = theme.titleColor; ctx.font = '800 13px Arial, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(`REPORT PERFORMANCE RELIABILITY ${projectTitle} ${monthNamesId[month - 1]} ${year} — ${cfg.label}`, margin + tableW / 2, curY + 22);
-          curY += bannerH;
-          drawBox(margin, curY, colHourW, headerH, 'Lock', theme.leftBg, theme.leftFg);
-          drawBox(margin + colHourW, curY, days * colDayW, headerH, `Reliability ${projectTitle} (%) — ${cfg.label}`, theme.leftBg, theme.leftFg);
-          curY += headerH;
-          drawBox(margin, curY, colHourW, headerH, 'Hour', theme.leftBg, theme.leftFg);
-          for (let d = 1; d <= days; d++) drawBox(margin + colHourW + (d - 1) * colDayW, curY, colDayW, headerH, d, theme.dayBg, theme.dayFg);
-          curY += headerH;
-          shortHours.forEach((hr, tIdx) => {
-            drawBox(margin, curY, colHourW, rowH, hr, '#f2f5f8', '#12304a');
-            const tr = cfg.tbodyEl.rows[tIdx];
-            for (let d = 1; d <= days; d++) {
-              const td = tr?.cells[d];
-              const txt = td?.textContent || '';
-              const tone = monthlyToneHex(parsePercent(txt));
-              drawBox(margin + colHourW + (d - 1) * colDayW, curY, colDayW, rowH, txt, tone.bg, tone.fg, '700 9px Arial, sans-serif');
-            }
-            curY += rowH;
-          });
-          curY += 8;
-          ['Harian', 'Sanggah', 'Bulanan'].forEach((lbl, idx) => {
-            const rowEl = cfg.tbodyEl.querySelectorAll('tr.summary-harian, tr.summary-sanggah, tr.summary-bulanan')[idx];
-            drawBox(margin, curY, colHourW, rowH, lbl, '#d9d9d9', '#111');
-            for (let d = 1; d <= days; d++) {
-              const td = rowEl?.cells[d];
-              const txt = td?.textContent || '';
-              const bg = lbl === 'Bulanan' ? monthlyToneHex(parsePercent(txt)).bg : (td?.classList.contains('sanggah-up') ? '#d9f2df' : '#eceff2');
-              const fg = lbl === 'Bulanan' ? monthlyToneHex(parsePercent(txt)).fg : '#111';
-              drawBox(margin + colHourW + (d - 1) * colDayW, curY, colDayW, rowH, txt, bg, fg, '700 8.5px Arial, sans-serif');
-            }
-            curY += rowH;
-          });
-          curY += blockGap;
-        });
-
-        ctx.fillStyle = '#009fe3'; ctx.fillRect(margin, curY, logicalW - margin * 2, 28);
-        ctx.fillStyle = '#071d2c'; ctx.font = '800 12px Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillText(`HARIAN PROBLEM OUT SLA — ${monthNamesId[month - 1]} ${year} (MULTI-PROYEK)`, margin + 10, curY + 14);
-        curY += 28;
-        const headers = ['TGL / JAM', 'PROYEK', 'TID', 'LOKASI', 'CLUSTER', 'CUSTODY', 'PROBLEM', 'KETERANGAN'];
-        let cx = margin;
-        headers.forEach((h, i) => { drawBox(cx, curY, cols[i], 22, h, '#b8c6dc', '#0f172a'); cx += cols[i]; });
-        curY += 22;
-
-        preparedNotes.forEach((row) => {
-          cx = margin;
-          const rowBg = row.empty ? '#ffffff' : (row.active ? '#d8e4bc' : '#ffd9d9');
-          row.wrapped.forEach((lines, ci) => {
-            ctx.fillStyle = rowBg;
-            ctx.fillRect(cx, curY, cols[ci], row.h);
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 0.8; ctx.strokeRect(cx, curY, cols[ci], row.h);
-            ctx.fillStyle = row.empty ? '#64748b' : '#0f172a';
-            ctx.font = '600 9.5px Arial, sans-serif';
-            const alignCenter = ci <= 2 || ci === 6;
-            ctx.textAlign = alignCenter ? 'center' : 'left';
-            ctx.textBaseline = 'top';
-            lines.forEach((ln, li) => {
-              const tx = alignCenter ? cx + cols[ci] / 2 : cx + 6;
-              ctx.fillText(ln, tx, curY + 4 + li * 14);
-            });
-            cx += cols[ci];
-          });
-          curY += row.h;
-        });
-
-        canvas.toBlob((b) => {
-          capturePngBtn.disabled = false;
-          if (b) downloadBlob(b, `Bulanan_${projectTitle}_SLA_${ym}.png`);
-        }, 'image/png');
-      }
-
       exportCsvBtn.addEventListener('click', () => {
         const ym = monthPicker.value || localDateString().slice(0, 7);
-        const notes = listMonthSlaNotes(ym);
         const rows = [['Tanggal', 'Fase', 'Jam', 'Proyek', 'TID', 'Lokasi', 'Cluster', 'Custody', 'Problem', 'Keterangan', 'Status']];
-        notes.forEach((n) => rows.push([n.dateStr, n.phase, n.hour, n.project, n.tid, n.location, n.cluster, n.custody, n.problem, n.note, n.active === false ? 'Merah (Tidak Aktif)' : 'Hijau (Aktif)']));
+        listMonthSlaNotes(ym).forEach((n) => rows.push([n.dateStr, n.phase, n.hour, n.project, n.tid, n.location, n.cluster, n.custody, n.problem, n.note, n.active === false ? 'Merah' : 'Hijau']));
         downloadBlob(new Blob(['\ufeff' + rows.map((r) => r.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `SLA_${projectTitle}_${ym}.csv`);
       });
-
       monthPicker.value = reportDate.value.slice(0, 7);
-      monthPicker.addEventListener('change', () => {
-        render();
-        syncMonthFromCloud(monthPicker.value, false);
-      });
-      capturePngBtn.addEventListener('click', capturePng);
+      monthPicker.addEventListener('change', () => { render(); syncMonthFromCloud(monthPicker.value, false); });
       render();
       return { render, monthPicker };
     }
@@ -1881,31 +1267,51 @@
     const fmtPct = (n) => `${n.toFixed(2).replace('.', ',')}%`;
     function recalcKelolaan(saveLocal = true, syncCloud = true) {
       const a = Math.max(0, Number(qtyAtm.value) || 0), c = Math.max(0, Number(qtyCrm.value) || 0), j = Math.max(0, Number(qtyJalin.value) || 0);
-      const t = a + c + j;
-      const wA = t ? (a / t) * 100 : 0, wC = t ? (c / t) * 100 : 0, wJ = t ? (j / t) * 100 : 0;
+      const t = a + c + j, wA = t ? (a / t) * 100 : 0, wC = t ? (c / t) * 100 : 0, wJ = t ? (j / t) * 100 : 0;
       const sA = Number(simAtm.value) || 0, sC = Number(simCrm.value) || 0, sJ = Number(simJalin.value) || 0;
       document.getElementById('qty-total').textContent = `${t.toLocaleString('id-ID')} Unit`;
-      document.getElementById('weight-atm').textContent = `Bobot: ${fmtPct(wA)}`;
-      document.getElementById('weight-crm').textContent = `Bobot: ${fmtPct(wC)}`;
-      document.getElementById('weight-jalin').textContent = `Bobot: ${fmtPct(wJ)}`;
+      document.getElementById('weight-atm').textContent = `Bobot: ${fmtPct(wA)}`; document.getElementById('weight-crm').textContent = `Bobot: ${fmtPct(wC)}`; document.getElementById('weight-jalin').textContent = `Bobot: ${fmtPct(wJ)}`;
       document.getElementById('tbl-qty-atm').textContent = a; document.getElementById('tbl-qty-crm').textContent = c; document.getElementById('tbl-qty-jalin').textContent = j; document.getElementById('tbl-qty-total').textContent = t;
       document.getElementById('tbl-w-atm').textContent = fmtPct(wA); document.getElementById('tbl-w-crm').textContent = fmtPct(wC); document.getElementById('tbl-w-jalin').textContent = fmtPct(wJ); document.getElementById('tbl-w-total').textContent = fmtPct(t ? 100 : 0);
       const cA = (wA / 100) * sA, cC = (wC / 100) * sC, cJ = (wJ / 100) * sJ;
       document.getElementById('tbl-contrib-atm').textContent = fmtPct(cA); document.getElementById('tbl-contrib-crm').textContent = fmtPct(cC); document.getElementById('tbl-contrib-jalin').textContent = fmtPct(cJ); document.getElementById('tbl-contrib-total').textContent = fmtPct(cA + cC + cJ);
       const payload = { atm: a, crm: c, jalin: j, simAtm: sA, simCrm: sC, simJalin: sJ };
       if (saveLocal) localStorage.setItem(kelolaanStorageKey, JSON.stringify(payload));
-      if (syncCloud && !isHydratingFromCloud && hasCloudBackend()) {
+      if (syncCloud && !isHydrating && supabase) {
         clearTimeout(kelolaanTimer);
-        kelolaanTimer = setTimeout(() => {
-          apiPost({ action: 'saveKelolaan', data: payload })
-            .then(() => setSyncBadge('Data Kelolaan tersinkron ke Google Sheets', '#087e70'))
-            .catch(() => setSyncBadge('Data Kelolaan tersimpan lokal', '#b83d3d'));
+        kelolaanTimer = setTimeout(async () => {
+          const { error } = await supabase.from('kelolaan').upsert({ id: 'MAIN', atm: a, crm: c, jalin: j, sim_atm: sA, sim_crm: sC, sim_jalin: sJ, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+          setSyncBadge(error ? `Kelolaan lokal OK: ${error.message}` : 'Data Kelolaan tersinkron ke Supabase', error ? '#b83d3d' : '#087e70');
         }, 400);
       }
     }
     try { const s = JSON.parse(localStorage.getItem(kelolaanStorageKey) || '{}'); if (s.atm !== undefined) { qtyAtm.value = s.atm; qtyCrm.value = s.crm; qtyJalin.value = s.jalin; simAtm.value = s.simAtm; simCrm.value = s.simCrm; simJalin.value = s.simJalin; } } catch (e) {}
     [qtyAtm, qtyCrm, qtyJalin, simAtm, simCrm, simJalin].forEach((el) => el.addEventListener('input', () => recalcKelolaan(true, true)));
     recalcKelolaan(false, false);
+
+    // Realtime subscription (otomatis update antar-PC & Android)
+    if (supabase) {
+      supabase.channel('reliability-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'harian_laporan' }, (payload) => {
+          const row = payload.new;
+          if (!row?.date_str) return;
+          const d = normalizeDateKey(row.date_str);
+          if (!d) return;
+          cloudDatesCache.add(d);
+          isHydrating = true;
+          localStorage.setItem(storageKey(d), JSON.stringify(row.payload_json || {}));
+          isHydrating = false;
+          if (normalizeDateKey(reportDate.value) === d) loadReport();
+          Object.values(monthlyDashboards).forEach((dash) => dash.render());
+          renderHistoryChips(reportDate.value);
+          setSyncBadge(`Live update dari Supabase (${d}) • ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`, '#087e70');
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'sla_notes' }, () => {
+          const ym = reportDate.value.slice(0, 7);
+          if (/^\d{4}-\d{2}$/.test(ym)) syncMonthFromCloud(ym, false);
+        })
+        .subscribe();
+    }
 
     loadReport();
     syncMonthFromCloud(reportDate.value.slice(0, 7), true);
