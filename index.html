@@ -241,6 +241,7 @@
     .percent-input { flex: 1 1 0; min-width: 0; padding: 4px 2px; text-align: center; font-variant-numeric: tabular-nums; }
     .percent-sign { flex: 0 0 auto; color: #667789; font-size: .66rem; }
     .staff-input { min-width: 110px; padding: 5px 5px; text-align: center; }
+    .percent-input:focus, .staff-input:focus { outline: 2px solid var(--navy); outline-offset: -1px; z-index: 2; }
     .percent-input.tone-blue { background: #94ccf7; border-color: #4d9ed8; color: #103e63; }
     .percent-input.tone-green { background: #9fe3ae; border-color: #58b96f; color: #164b28; }
     .percent-input.tone-yellow { background: #ffe26a; border-color: #d9b626; color: #5d4a00; }
@@ -378,6 +379,7 @@
       .settings-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -419,7 +421,7 @@
 
         <div class="report-note">
           <span aria-hidden="true">●</span>
-          <span>Isi pencapaian 0–100; nilai bulat seperti 99 otomatis tampil sebagai 99,00. Perubahan langsung mengupdate <strong>Bulanan ATM, CRM, dan JALIN</strong> serta tersinkron ke Supabase.</span>
+          <span>Isi pencapaian 0–100; nilai bulat seperti 99 otomatis tampil sebagai 99,00. Gunakan panah <strong>← ↑ ↓ →</strong> untuk pindah sel (untuk dropdown petugas, pakai <strong>Alt + ↑/↓/←/→</strong> atau <strong>Tab</strong>).</span>
         </div>
 
         <div class="legend">
@@ -433,7 +435,7 @@
 
         <div class="table-card">
           <div class="table-scroll">
-            <table class="daily-table">
+            <table class="daily-table" id="daily-report-table">
               <colgroup>
                 <col class="time-column">
                 <col class="percent-column"><col class="percent-column">
@@ -500,7 +502,7 @@
           </div>
         </div>
         <div class="report-note readonly-note"><span aria-hidden="true">🔒</span><span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama.</span></div>
-        <div class="monthly-stack">
+        <div class="monthly-stack" id="atm-monthly-stack">
           <div class="table-card"><div class="monthly-banner"><h3 id="atm-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="atm-monthly-table-before"><thead id="atm-monthly-thead-before"></thead><tbody id="atm-monthly-tbody-before"></tbody></table></div></div>
           <div class="table-card"><div class="monthly-banner"><h3 id="atm-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="atm-monthly-table-after"><thead id="atm-monthly-thead-after"></thead><tbody id="atm-monthly-tbody-after"></tbody></table></div></div>
         </div>
@@ -523,7 +525,7 @@
           </div>
         </div>
         <div class="report-note readonly-note"><span aria-hidden="true">🔒</span><span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama.</span></div>
-        <div class="monthly-stack">
+        <div class="monthly-stack" id="crm-monthly-stack">
           <div class="table-card"><div class="monthly-banner"><h3 id="crm-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="crm-monthly-table-before"><thead id="crm-monthly-thead-before"></thead><tbody id="crm-monthly-tbody-before"></tbody></table></div></div>
           <div class="table-card"><div class="monthly-banner"><h3 id="crm-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="crm-monthly-table-after"><thead id="crm-monthly-thead-after"></thead><tbody id="crm-monthly-tbody-after"></tbody></table></div></div>
         </div>
@@ -546,7 +548,7 @@
           </div>
         </div>
         <div class="report-note readonly-note"><span aria-hidden="true">🔒</span><span>Angka performa bersifat <strong>read-only</strong> (dari Laporan Harian). Klik sel <strong>&lt; 100%</strong> untuk membuka form alasan kendala bersama.</span></div>
-        <div class="monthly-stack">
+        <div class="monthly-stack" id="jalin-monthly-stack">
           <div class="table-card"><div class="monthly-banner"><h3 id="jalin-monthly-title-before"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="jalin-monthly-table-before"><thead id="jalin-monthly-thead-before"></thead><tbody id="jalin-monthly-tbody-before"></tbody></table></div></div>
           <div class="table-card"><div class="monthly-banner"><h3 id="jalin-monthly-title-after"></h3><p>PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI</p></div><div class="table-scroll"><table class="monthly-table" id="jalin-monthly-table-after"><thead id="jalin-monthly-thead-after"></thead><tbody id="jalin-monthly-tbody-after"></tbody></table></div></div>
         </div>
@@ -617,7 +619,7 @@
         </div>
         <button type="button" class="sla-modal-close" id="sla-close-btn">Tutup</button>
       </div>
-      <div class="sla-modal-body">
+      <div class="sla-modal-body" id="sla-modal-capture-area">
         <div class="sla-toolbar">
           <div class="sla-filter-group">
             <span id="sla-slot-meta" style="font-weight:700;color:#12304a;"></span>
@@ -671,6 +673,7 @@
     const reportDate = document.getElementById('report-date');
     const reportRows = document.getElementById('report-rows');
     const saveStatus = document.getElementById('save-status');
+    const actionStatus = document.getElementById('action-status');
     const captureButton = document.getElementById('capture-report');
     const downloadButton = document.getElementById('download-report');
     const settingsStatus = document.getElementById('settings-status');
@@ -728,6 +731,14 @@
       if (value >= 98) return 'tone-yellow';
       if (value >= 97) return 'tone-orange';
       return 'tone-red';
+    }
+    function dailyTonePalette(value) {
+      if (value === null || Number.isNaN(value)) return { bg: '#ffffff', border: '#d9e2e9', fg: '#5b6c7d' };
+      if (value === 100) return { bg: '#94ccf7', border: '#4d9ed8', fg: '#103e63' };
+      if (value >= 99) return { bg: '#9fe3ae', border: '#58b96f', fg: '#164b28' };
+      if (value >= 98) return { bg: '#ffe26a', border: '#d9b626', fg: '#5d4a00' };
+      if (value >= 97) return { bg: '#ffb16d', border: '#df7f2f', fg: '#63300a' };
+      return { bg: '#ff9e9e', border: '#dc6262', fg: '#672020' };
     }
     function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
@@ -957,15 +968,17 @@
     renderStaffSettings();
 
     function buildTable() {
-      timeSlots.forEach((time) => {
+      timeSlots.forEach((time, rIdx) => {
         const row = document.createElement('tr');
         const tCell = document.createElement('td'); tCell.className = 'time-cell'; tCell.textContent = time; row.appendChild(tCell);
+        let cIdx = 0;
         projects.forEach((project) => {
           project.phases.forEach((phase, idx) => {
             const cell = document.createElement('td'); cell.className = 'project-data-cell'; if (idx === 0) cell.classList.add('project-first-column');
             const wrap = document.createElement('div'); wrap.className = 'percent-wrap';
             const inp = document.createElement('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '00'; inp.className = 'percent-input';
             inp.dataset.field = `${time}|${project.key}_${phase.key}`;
+            inp.dataset.r = String(rIdx); inp.dataset.c = String(cIdx++);
             if (phase.key === 'before') inp.dataset.legacyField = `${time}|${project.key}`;
             const sign = document.createElement('span'); sign.className = 'percent-sign'; sign.textContent = '%';
             wrap.append(inp, sign); cell.appendChild(wrap); row.appendChild(cell);
@@ -976,11 +989,55 @@
           if (person.key === 'admin1') cell.classList.add('admin-first-column');
           if (person.key === 'assmen1') cell.classList.add('assmen-first-column');
           const sel = document.createElement('select'); sel.className = 'staff-input'; sel.dataset.field = `${time}|${person.key}`; sel.dataset.staffGroup = person.group;
+          sel.dataset.r = String(rIdx); sel.dataset.c = String(cIdx++);
           const ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Pilih nama'; sel.appendChild(ph);
           (staffDirectory[person.group] || []).filter((p) => p.active).forEach((p) => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; sel.appendChild(o); });
           cell.appendChild(sel); row.appendChild(cell);
         });
         reportRows.appendChild(row);
+      });
+    }
+
+    function moveDailyFocus(r, c) {
+      const target = reportRows.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+      if (!target) return false;
+      target.focus();
+      if (target instanceof HTMLInputElement) target.select();
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      return true;
+    }
+
+    function enableArrowNavigation() {
+      const totalCols = projects.length * 2 + staff.length;
+      reportRows.addEventListener('keydown', (e) => {
+        const el = e.target;
+        if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
+        const r = Number(el.dataset.r), c = Number(el.dataset.c);
+        if (Number.isNaN(r) || Number.isNaN(c)) return;
+
+        const isSelect = el instanceof HTMLSelectElement;
+        const useAltOrCtrl = e.altKey || e.ctrlKey || e.metaKey;
+        let nextR = r, nextC = c, handled = false;
+
+        if (e.key === 'ArrowUp' && (!isSelect || useAltOrCtrl)) { nextR = r - 1; handled = true; }
+        else if (e.key === 'ArrowDown' && (!isSelect || useAltOrCtrl)) { nextR = r + 1; handled = true; }
+        else if (e.key === 'ArrowLeft' && (!isSelect || useAltOrCtrl || el.selectionStart === 0)) {
+          if (!isSelect && !useAltOrCtrl && el.selectionStart > 0) return;
+          nextC = c - 1; handled = true;
+        }
+        else if (e.key === 'ArrowRight' && (!isSelect || useAltOrCtrl || el.selectionEnd === el.value.length)) {
+          if (!isSelect && !useAltOrCtrl && el.selectionEnd < el.value.length) return;
+          nextC = c + 1; handled = true;
+        }
+        else if (e.key === 'Enter' && !isSelect) { nextR = r + 1; handled = true; }
+
+        if (!handled) return;
+        e.preventDefault();
+        if (nextR < 0) nextR = 0;
+        if (nextR >= timeSlots.length) nextR = timeSlots.length - 1;
+        if (nextC < 0) { if (nextR > 0) { nextR -= 1; nextC = totalCols - 1; } else nextC = 0; }
+        if (nextC >= totalCols) { if (nextR < timeSlots.length - 1) { nextR += 1; nextC = 0; } else nextC = totalCols - 1; }
+        moveDailyFocus(nextR, nextC);
       });
     }
 
@@ -1133,6 +1190,7 @@
     function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveReport, 250); }
 
     buildTable();
+    enableArrowNavigation();
     reportDate.value = localDateString();
     reportRows.addEventListener('input', (e) => { if (e.target.classList.contains('percent-input')) applyColor(e.target); queueSave(); });
     reportRows.addEventListener('change', (e) => { if (e.target instanceof HTMLSelectElement) queueSave(); });
@@ -1150,21 +1208,164 @@
       downloadBlob(new Blob(['\ufeff' + rows.map((r) => r.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `Laporan_${reportDate.value}.csv`);
     });
 
+    function getSelectedStaffLabel(select) {
+      if (!select || !select.value) return 'Pilih nama';
+      const opt = select.options[select.selectedIndex];
+      return opt ? opt.textContent : select.value;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
     captureButton.addEventListener('click', () => {
-      const c = document.createElement('canvas'); c.width = 1200; c.height = 560; const ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#12304a'; ctx.font = 'bold 20px Arial';
-      ctx.fillText(`LAPORAN HARIAN RELIABILITY BG BEKASI — ${reportDate.value}`, 24, 38);
-      timeSlots.forEach((t, i) => {
-        const y = 78 + i * 54; ctx.fillStyle = '#f2f5f8'; ctx.fillRect(24, y, 1150, 46); ctx.fillStyle = '#12304a'; ctx.font = 'bold 14px Arial';
-        const get = (k) => document.querySelector(`[data-field="${t}|${k}"]`)?.value || '-';
-        ctx.fillText(`${t} | ATM: ${get('atm_before')}% / ${get('atm_after')}% | CRM: ${get('crm_before')}% / ${get('crm_after')}% | JALIN: ${get('jalin_before')}% / ${get('jalin_after')}%`, 36, y + 28);
+      const colWidths = [84, 112, 112, 112, 112, 112, 112, 164, 164, 164, 164, 164];
+      const totalW = colWidths.reduce((a, b) => a + b, 0);
+      const headerH1 = 44, headerH2 = 54, rowH = 58, pad = 12;
+      const canvas = document.createElement('canvas');
+      canvas.width = totalW + pad * 2;
+      canvas.height = headerH1 + headerH2 + timeSlots.length * rowH + pad * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f4f7fb';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const xAt = (idx) => pad + colWidths.slice(0, idx).reduce((a, b) => a + b, 0);
+      const drawCellBg = (x, y, w, h, fill) => {
+        ctx.fillStyle = fill;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = '#d3dee8';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      };
+
+      // Header Row 1
+      drawCellBg(xAt(0), pad, colWidths[0], headerH1 + headerH2, '#eef3f7');
+      ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 15px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('JAM', xAt(0) + colWidths[0] / 2, pad + (headerH1 + headerH2) / 2);
+
+      const drawGradHeader = (startCol, span, title, c1, c2, subBg, subFg, subLabels) => {
+        const x = xAt(startCol);
+        const w = colWidths.slice(startCol, startCol + span).reduce((a, b) => a + b, 0);
+        const grad = ctx.createLinearGradient(x, pad, x + w, pad);
+        grad.addColorStop(0, c1); grad.addColorStop(1, c2);
+        ctx.fillStyle = grad; ctx.fillRect(x, pad, w, headerH1);
+        ctx.strokeStyle = '#c5d2de'; ctx.strokeRect(x + 0.5, pad + 0.5, w - 1, headerH1 - 1);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px Inter, Arial, sans-serif';
+        ctx.fillText(title, x + w / 2, pad + headerH1 / 2);
+
+        subLabels.forEach((lbl, i) => {
+          const sx = xAt(startCol + i), sw = colWidths[startCol + i];
+          drawCellBg(sx, pad + headerH1, sw, headerH2, subBg);
+          ctx.fillStyle = subFg; ctx.font = 'bold 13px Inter, Arial, sans-serif';
+          const lines = lbl.split('\n');
+          if (lines.length === 2) {
+            ctx.fillText(lines[0], sx + sw / 2, pad + headerH1 + headerH2 * 0.35);
+            ctx.fillText(lines[1], sx + sw / 2, pad + headerH1 + headerH2 * 0.72);
+          } else {
+            ctx.fillText(lbl, sx + sw / 2, pad + headerH1 + headerH2 / 2);
+          }
+        });
+      };
+
+      drawGradHeader(1, 2, 'RELIABILITY ATM', '#1b5f92', '#1b5f92', '#eef4f8', '#233b50', ['Sebelum\nSanggahan', 'Setelah\nSanggahan']);
+      drawGradHeader(3, 2, 'CRM', '#0b4f9c', '#c49a6c', '#efe9e2', '#4c3823', ['Sebelum\nSanggahan', 'Setelah\nSanggahan']);
+      drawGradHeader(5, 2, 'JALIN', '#0b4f9c', '#c8102e', '#f8e6e9', '#671422', ['Sebelum\nSanggahan', 'Setelah\nSanggahan']);
+      drawGradHeader(7, 3, 'PETUGAS ADMIN (3)', '#f4f7fa', '#f4f7fa', '#f7fafc', '#233b50', ['Admin 1', 'Admin 2', 'Admin 3']);
+      drawGradHeader(10, 2, 'PETUGAS ASSMEN (2)', '#f5faf7', '#f5faf7', '#edf8f2', '#1f543b', ['Assmen 1', 'Assmen 2']);
+      ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 14px Inter, Arial, sans-serif';
+      ctx.fillText('PETUGAS ADMIN (3)', xAt(7) + colWidths.slice(7, 10).reduce((a, b) => a + b, 0) / 2, pad + headerH1 / 2);
+      ctx.fillStyle = '#124d34';
+      ctx.fillText('PETUGAS ASSMEN (2)', xAt(10) + colWidths.slice(10, 12).reduce((a, b) => a + b, 0) / 2, pad + headerH1 / 2);
+
+      // Rows
+      timeSlots.forEach((t, rIdx) => {
+        const y = pad + headerH1 + headerH2 + rIdx * rowH;
+        drawCellBg(xAt(0), y, colWidths[0], rowH, '#f5f8fa');
+        ctx.fillStyle = '#12304a'; ctx.font = 'bold 15px Inter, Arial, sans-serif';
+        ctx.fillText(t, xAt(0) + colWidths[0] / 2, y + rowH / 2);
+
+        let colCursor = 1;
+        projects.forEach((proj) => {
+          proj.phases.forEach((phase) => {
+            const x = xAt(colCursor), w = colWidths[colCursor];
+            drawCellBg(x, y, w, rowH, '#fbfcfe');
+            const inp = document.querySelector(`[data-field="${t}|${proj.key}_${phase.key}"]`);
+            const rawVal = inp?.value?.trim() || '';
+            const parsed = parsePercent(rawVal);
+            const pal = dailyTonePalette(parsed);
+            const boxX = x + 7, boxY = y + 9, boxW = w - 24, boxH = rowH - 18;
+            drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 7);
+            ctx.fillStyle = pal.bg; ctx.fill();
+            ctx.strokeStyle = pal.border; ctx.lineWidth = 1.4; ctx.stroke();
+
+            const textVal = rawVal || '00';
+            ctx.fillStyle = pal.fg; ctx.font = 'bold 15px Inter, Arial, sans-serif';
+            ctx.fillText(textVal, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+            ctx.fillStyle = '#667789'; ctx.font = '12px Inter, Arial, sans-serif';
+            ctx.fillText('%', x + w - 8, y + rowH / 2 + 1);
+            colCursor++;
+          });
+        });
+
+        staff.forEach((person) => {
+          const x = xAt(colCursor), w = colWidths[colCursor];
+          const bg = person.group === 'admin' ? '#f2f7fc' : '#eff9f6';
+          drawCellBg(x, y, w, rowH, bg);
+          const sel = document.querySelector(`[data-field="${t}|${person.key}"]`);
+          const label = getSelectedStaffLabel(sel);
+          const boxX = x + 7, boxY = y + 9, boxW = w - 14, boxH = rowH - 18;
+          drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 7);
+          ctx.fillStyle = '#ffffff'; ctx.fill();
+          ctx.strokeStyle = person.group === 'admin' ? '#abc8e0' : '#9ed4c9'; ctx.lineWidth = 1.3; ctx.stroke();
+          ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 13px Inter, Arial, sans-serif';
+          ctx.fillText(`${label}  ⌄`, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+          colCursor++;
+        });
       });
-      c.toBlob((b) => b && downloadBlob(b, `Harian_${reportDate.value}.png`), 'image/png');
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        downloadBlob(blob, `Laporan_Harian_${reportDate.value}.png`);
+        actionStatus.textContent = `Tangkapan layar Laporan Harian ${reportDate.value} berhasil diunduh.`;
+      }, 'image/png');
+    });
+
+    async function captureElementPng(element, filename, statusTarget) {
+      if (!element) return;
+      if (statusTarget) statusTarget.textContent = 'Menyiapkan tangkapan layar PNG...';
+      try {
+        if (typeof window.html2canvas === 'function') {
+          const canvas = await window.html2canvas(element, {
+            backgroundColor: '#f4f7fb',
+            scale: 2,
+            useCORS: true,
+            logging: false
+          });
+          canvas.toBlob((blob) => {
+            if (!blob) return;
+            downloadBlob(blob, filename);
+            if (statusTarget) statusTarget.textContent = `PNG tersimpan: ${filename}`;
+          }, 'image/png');
+          return;
+        }
+        if (statusTarget) statusTarget.textContent = 'Library html2canvas belum siap, coba beberapa detik lagi.';
+      } catch (err) {
+        if (statusTarget) statusTarget.textContent = `Gagal capture PNG: ${err.message}`;
+      }
+    }
+
+    document.getElementById('sla-capture-btn')?.addEventListener('click', () => {
+      const dateStr = activeSlaContext?.dateStr || reportDate.value;
+      const hourStr = activeSlaContext?.hour || 'slot';
+      captureElementPng(document.getElementById('sla-modal-capture-area'), `SLA_${dateStr}_Jam_${hourStr}.png`, slaStatus);
     });
 
     function setupMonthlyProjectDashboard(projectKey, projectTitle) {
       const monthPicker = document.getElementById(`${projectKey}-month-picker`);
       const exportCsvBtn = document.getElementById(`${projectKey}-export-csv`);
+      const capturePngBtn = document.getElementById(`${projectKey}-capture-png`);
+      const stackEl = document.getElementById(`${projectKey}-monthly-stack`);
       const statusEl = document.getElementById(`${projectKey}-save-status`);
       const phasesConfig = [
         { phase: 'before', label: 'SEBELUM SANGGAHAN', titleEl: document.getElementById(`${projectKey}-monthly-title-before`), theadEl: document.getElementById(`${projectKey}-monthly-thead-before`), tbodyEl: document.getElementById(`${projectKey}-monthly-tbody-before`) },
@@ -1245,6 +1446,10 @@
         }
         statusEl.textContent = `Read-only • Catatan Out SLA bulan ${ym}: ${listMonthSlaNotes(ym).length} baris.`;
       }
+      capturePngBtn?.addEventListener('click', () => {
+        const ym = monthPicker.value || localDateString().slice(0, 7);
+        captureElementPng(stackEl, `Bulanan_${projectTitle}_${ym}.png`, statusEl);
+      });
       exportCsvBtn.addEventListener('click', () => {
         const ym = monthPicker.value || localDateString().slice(0, 7);
         const rows = [['Tanggal', 'Fase', 'Jam', 'Proyek', 'TID', 'Lokasi', 'Cluster', 'Custody', 'Problem', 'Keterangan', 'Status']];
