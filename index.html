@@ -847,7 +847,7 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrjNB64FJ8bvsmxa4QMYBnZY3RvCJ_YtvxDJG9wrVY5C-oES1lPlPixst5G7-61vQs/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwat8ajFkzgzy5nywDruSQaFaRFVX3C6DMlwbGpTEiJIwndWooM2Imxhs7bpu2egANm/exec;
     const menuButtons = document.querySelectorAll('.menu-button');
     const pages = document.querySelectorAll('.page-panel');
     const reportDate = document.getElementById('report-date');
@@ -873,12 +873,18 @@
     let saveTimer;
     let kelolaanTimer;
     let isHydratingFromCloud = false;
+    let isSyncingMonth = false;
     const monthlyDashboards = {};
 
     const syncBadge = document.getElementById('sync-status-badge');
     const historyChips = document.getElementById('history-date-chips');
     const refreshCloudBtn = document.getElementById('refresh-cloud-btn');
     const cloudDatesCache = new Set();
+
+    function normalizeDateKey(val) {
+      const m = String(val || '').trim().match(/^(\d{4}-\d{2}-\d{2})/);
+      return m ? m[1] : '';
+    }
 
     function hasCloudBackend() {
       return typeof GOOGLE_SCRIPT_URL === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(GOOGLE_SCRIPT_URL.trim());
@@ -894,6 +900,7 @@
       if (!hasCloudBackend()) return null;
       const url = new URL(GOOGLE_SCRIPT_URL.trim());
       Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+      url.searchParams.set('_ts', String(Date.now()));
       const res = await fetch(url.toString(), { method: 'GET', cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
@@ -912,7 +919,7 @@
 
     // --- Shared SLA Notes Storage ---
     function slaSlotKey(dateStr, phase, hour) {
-      return `reliability-bg-bekasi-sla-notes-${dateStr}|${phase}|${String(hour)}`;
+      return `reliability-bg-bekasi-sla-notes-${normalizeDateKey(dateStr)}|${phase}|${String(hour)}`;
     }
     function loadSlaNotes(dateStr, phase, hour) {
       try {
@@ -927,11 +934,12 @@
       return cleaned;
     }
     function saveSlaNotes(dateStr, phase, hour, rows) {
-      const cleaned = saveSlaNotesLocal(dateStr, phase, hour, rows);
-      if (!hasCloudBackend()) return;
+      const normDate = normalizeDateKey(dateStr);
+      const cleaned = saveSlaNotesLocal(normDate, phase, hour, rows);
+      if (!hasCloudBackend() || isHydratingFromCloud) return;
       setSyncBadge('Menyimpan catatan SLA ke Google Sheets...', '#1d5f91');
-      apiPost({ action: 'saveSla', date: dateStr, phase, hour: String(hour), rows: cleaned })
-        .then(() => setSyncBadge(`Catatan SLA tersimpan ke Sheet (${dateStr} ${hour}.00)`, '#087e70'))
+      apiPost({ action: 'saveSla', date: normDate, phase, hour: String(hour), rows: cleaned })
+        .then(() => setSyncBadge(`Catatan SLA tersimpan ke Sheet (${normDate} ${hour}.00)`, '#087e70'))
         .catch((err) => setSyncBadge(`SLA tersimpan lokal (gagal ke Sheet): ${err.message}`, '#b83d3d'));
     }
     function listMonthSlaNotes(ym) {
@@ -942,9 +950,10 @@
         if (!k || !k.startsWith(prefix)) continue;
         const meta = k.slice(prefix.length);
         const [dateStr, phase, hour] = meta.split('|');
-        if (!dateStr || !dateStr.startsWith(ym + '-')) continue;
-        const rows = loadSlaNotes(dateStr, phase, hour);
-        rows.forEach((r, idx) => result.push({ dateStr, phase, hour, no: idx + 1, ...r }));
+        const normDate = normalizeDateKey(dateStr);
+        if (!normDate || !normDate.startsWith(ym + '-')) continue;
+        const rows = loadSlaNotes(normDate, phase, hour);
+        rows.forEach((r, idx) => result.push({ dateStr: normDate, phase, hour, no: idx + 1, ...r }));
       }
       result.sort((a, b) => `${a.dateStr}|${a.phase}|${String(a.hour).padStart(2, '0')}`.localeCompare(`${b.dateStr}|${b.phase}|${String(b.hour).padStart(2, '0')}`));
       return result;
@@ -1282,7 +1291,7 @@
     function localDateString(date = new Date()) {
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     }
-    function storageKey(dateStr = reportDate.value) { return `reliability-bg-bekasi-report-${dateStr}`; }
+    function storageKey(dateStr = reportDate.value) { return `reliability-bg-bekasi-report-${normalizeDateKey(dateStr)}`; }
     function getDaysInMonth(ym) { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).getDate(); }
     function parsePercent(v) {
       const n = String(v ?? '').trim().replace(',', '.');
@@ -1404,7 +1413,7 @@
     }
 
     function syncAllMonthlyToDate(dateStr) {
-      const ym = String(dateStr || '').slice(0, 7);
+      const ym = String(normalizeDateKey(dateStr) || '').slice(0, 7);
       if (!/^\d{4}-\d{2}$/.test(ym)) return;
       Object.values(monthlyDashboards).forEach((d) => { if (d.monthPicker.value !== ym) d.monthPicker.value = ym; d.render(); });
     }
@@ -1415,7 +1424,8 @@
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (k && k.startsWith('reliability-bg-bekasi-report-')) {
-          dates.add(k.replace('reliability-bg-bekasi-report-', ''));
+          const norm = normalizeDateKey(k.replace('reliability-bg-bekasi-report-', ''));
+          if (norm) dates.add(norm);
         }
       }
       const sorted = Array.from(dates).filter(Boolean).sort().reverse();
@@ -1456,7 +1466,9 @@
     }
 
     function saveReport() {
-      const dateStr = reportDate.value;
+      if (isHydratingFromCloud) return;
+      const dateStr = normalizeDateKey(reportDate.value);
+      if (!dateStr) return;
       const data = {};
       document.querySelectorAll('[data-field]').forEach((input) => { data[input.dataset.field] = input.value; });
       localStorage.setItem(storageKey(dateStr), JSON.stringify(data));
@@ -1464,12 +1476,12 @@
       syncAllMonthlyToDate(dateStr);
       renderHistoryChips(dateStr);
 
-      if (!isHydratingFromCloud && hasCloudBackend()) {
+      if (hasCloudBackend()) {
         setSyncBadge(`Menyimpan ${dateStr} ke Google Sheets...`, '#1d5f91');
         apiPost({ action: 'saveDaily', date: dateStr, data })
           .then(() => {
             cloudDatesCache.add(dateStr);
-            renderHistoryChips(reportDate.value);
+            renderHistoryChips(normalizeDateKey(reportDate.value));
             setSyncBadge(`Tersimpan ke Sheet (${dateStr}) • ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`, '#087e70');
           })
           .catch((err) => setSyncBadge(`Gagal kirim ke Sheet (tersimpan lokal): ${err.message}`, '#b83d3d'));
@@ -1481,6 +1493,9 @@
         renderHistoryChips(reportDate.value);
         return;
       }
+      if (isSyncingMonth) return;
+      isSyncingMonth = true;
+      if (refreshCloudBtn) refreshCloudBtn.disabled = true;
       try {
         setSyncBadge(`Menarik data bulan ${ym} dari Google Sheets...`, '#1d5f91');
         const [monthRes, datesRes] = await Promise.all([
@@ -1491,13 +1506,18 @@
 
         if (datesRes && Array.isArray(datesRes.dates)) {
           cloudDatesCache.clear();
-          datesRes.dates.forEach((d) => cloudDatesCache.add(d));
+          datesRes.dates.forEach((d) => {
+            const norm = normalizeDateKey(d);
+            if (norm) cloudDatesCache.add(norm);
+          });
         }
 
         isHydratingFromCloud = true;
         Object.entries(monthRes.daily || {}).forEach(([dateStr, payload]) => {
-          cloudDatesCache.add(dateStr);
-          localStorage.setItem(storageKey(dateStr), JSON.stringify(payload || {}));
+          const norm = normalizeDateKey(dateStr);
+          if (!norm) return;
+          cloudDatesCache.add(norm);
+          localStorage.setItem(storageKey(norm), JSON.stringify(payload || {}));
         });
 
         Object.entries(monthRes.sla || {}).forEach(([slotKey, rows]) => {
@@ -1536,6 +1556,9 @@
         isHydratingFromCloud = false;
         renderHistoryChips(reportDate.value);
         setSyncBadge(`Offline / gagal tarik Sheet (pakai cache lokal): ${err.message}`, '#b83d3d');
+      } finally {
+        isSyncingMonth = false;
+        if (refreshCloudBtn) refreshCloudBtn.disabled = false;
       }
     }
 
