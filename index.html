@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7fb">
-  <title>Pelaporan Pencapaian Reliability BG Bekasi (v15 - Supabase)</title>
+  <title>Pelaporan Pencapaian Reliability BG Bekasi (v17 - Supabase)</title>
   <style>
     :root {
       color-scheme: light;
@@ -196,19 +196,19 @@
     .table-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: 0 5px 18px rgb(18 48 74 / 4%); }
     .table-scroll { overflow: auto; }
 
-    table.daily-table { width: 100%; min-width: 1180px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .85rem; }
+    table.daily-table { width: 100%; min-width: 1480px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .82rem; }
     table.daily-table thead th {
-      position: sticky; z-index: 1; top: 0; padding: 9px 6px;
+      position: sticky; z-index: 1; top: 0; padding: 8px 3px;
       background: #edf3f8; color: #334b60; border-bottom: 1px solid #dce5ec; text-align: center; white-space: nowrap;
     }
-    table.daily-table thead tr:first-child th { font-size: .73rem; letter-spacing: .035em; text-transform: uppercase; }
-    table.daily-table thead tr:nth-child(2) th { top: 36px; background: #f5f8fb; font-size: .69rem; white-space: normal; line-height: 1.2; }
+    table.daily-table thead tr:first-child th { font-size: .71rem; letter-spacing: .03em; text-transform: uppercase; }
+    table.daily-table thead tr:nth-child(2) th { top: 33px; background: #f5f8fb; font-size: .64rem; white-space: normal; line-height: 1.12; }
     table.daily-table th.time-heading, table.daily-table td.time-cell { position: sticky; left: 0; z-index: 2; }
     table.daily-table th.time-heading { z-index: 4; background: #edf3f8; }
-    table.daily-table td { padding: 6px 4px; border-bottom: 1px solid #edf1f4; text-align: center; }
+    table.daily-table td { padding: 5px 2px; border-bottom: 1px solid #edf1f4; text-align: center; }
     table.daily-table tbody tr:last-child td { border-bottom: 0; }
     table.daily-table tbody tr:hover td { background-color: #f9fbfd; }
-    table.daily-table td.time-cell { min-width: 60px; background: #f7f9fb; color: var(--navy); font-weight: 750; }
+    table.daily-table td.time-cell { min-width: 56px; background: #f7f9fb; color: var(--navy); font-weight: 750; }
     .admin-group-heading { background: #1d5f91; color: #fff; border-left: 3px solid #134a73; }
     .assmen-group-heading { background: #087e70; color: #fff; border-left: 3px solid #075f56; }
     .admin-subheading { background: #e6f1fb !important; color: #174b70; }
@@ -217,31 +217,37 @@
     .assmen-first-column, .staff-assmen-cell { border-left: 3px solid #a8dacf; }
 
     .project-group-heading { border-left: 2px solid rgb(255 255 255 / 50%); color: #fff; }
-    .project-atm-heading { background: #1d5f91; }
+    .project-atm-heading { background: linear-gradient(90deg, #0b4f9c 0%, #087e70 100%) !important; color: #fff !important; }
     .project-crm-heading { background: linear-gradient(90deg, #0b4f9c 0%, #c49a6c 100%) !important; color: #fff !important; }
     .project-jalin-heading { background: linear-gradient(90deg, #0b4f9c 0%, #c8102e 100%) !important; color: #fff !important; }
-    .project-atm-subheading { background: #e6f1fb !important; color: #174b70; }
+    .project-atm-subheading { background: linear-gradient(90deg, #e1eefc 0%, #dcf4ee 100%) !important; color: #12435b !important; }
     .project-crm-subheading { background: linear-gradient(90deg, #e1eefc 0%, #f3e6d6 100%) !important; color: #3d2c1b !important; }
     .project-jalin-subheading { background: linear-gradient(90deg, #e1eefc 0%, #fbe2e5 100%) !important; color: #5c101b !important; }
     .project-first-column { border-left: 2px solid #cbd8e2; }
     .project-data-cell { background: #fbfcfe; }
-    col.time-column { width: 58px; }
-    col.percent-column { width: 96px; }
-    col.staff-column { width: 124px; }
+    .project-out-cell { background: #fff9ec; }
+    .project-sanggah-cell { background: #eef7ff; }
+    col.time-column { width: 56px; }
+    col.out-column { width: 56px; }
+    col.sanggah-column { width: 62px; }
+    col.percent-column { width: 88px; }
+    col.staff-column { width: 112px; }
     .staff-admin-cell { background: #f2f7fc; }
     .staff-assmen-cell { background: #eff9f6; }
     .staff-admin-cell .staff-input { border-color: #abc8e0; background: #f8fbff; }
     .staff-assmen-cell .staff-input { border-color: #9ed4c9; background: #f7fcfa; }
 
-    .percent-wrap { display: flex; align-items: center; gap: 2px; width: 100%; min-width: 0; }
-    .percent-input, .staff-input {
-      width: 100%; min-height: 36px; border: 1px solid #d9e2e9; border-radius: 7px;
-      background: #fff; color: var(--ink); font: inherit; font-size: clamp(.84rem, .95vw, .98rem); font-weight: 750; outline: none;
+    .percent-wrap { display: flex; align-items: center; gap: 1px; width: 100%; min-width: 0; }
+    .percent-input, .out-input, .sanggah-input, .staff-input {
+      width: 100%; min-height: 35px; border: 1px solid #d9e2e9; border-radius: 7px;
+      background: #fff; color: var(--ink); font: inherit; font-size: clamp(.79rem, .88vw, .93rem); font-weight: 750; outline: none;
     }
-    .percent-input { flex: 1 1 0; min-width: 0; padding: 4px 2px; text-align: center; font-variant-numeric: tabular-nums; }
-    .percent-sign { flex: 0 0 auto; color: #667789; font-size: .66rem; }
-    .staff-input { min-width: 110px; padding: 5px 5px; text-align: center; }
-    .percent-input:focus, .staff-input:focus { outline: 2px solid var(--navy); outline-offset: -1px; z-index: 2; }
+    .percent-input { flex: 1 1 0; min-width: 0; padding: 4px 1px; text-align: center; font-variant-numeric: tabular-nums; }
+    .out-input { padding: 4px 2px; text-align: center; font-variant-numeric: tabular-nums; border-color: #e6c688; background: #fffdf7; color: #5b3b07; }
+    .sanggah-input { padding: 4px 2px; text-align: center; font-variant-numeric: tabular-nums; border-color: #9fc7e8; background: #f7fbff; color: #124872; }
+    .percent-sign { flex: 0 0 auto; color: #667789; font-size: .62rem; }
+    .staff-input { min-width: 98px; padding: 5px 3px; text-align: center; }
+    .percent-input:focus, .out-input:focus, .sanggah-input:focus, .staff-input:focus { outline: 2px solid var(--navy); outline-offset: -1px; z-index: 2; }
     .percent-input.tone-blue { background: #94ccf7; border-color: #4d9ed8; color: #103e63; }
     .percent-input.tone-green { background: #9fe3ae; border-color: #58b96f; color: #164b28; }
     .percent-input.tone-yellow { background: #ffe26a; border-color: #d9b626; color: #5d4a00; }
@@ -421,7 +427,7 @@
 
         <div class="report-note">
           <span aria-hidden="true">●</span>
-          <span>Isi pencapaian 0–100; nilai bulat seperti 99 otomatis tampil sebagai 99,00. Gunakan panah <strong>← ↑ ↓ →</strong> untuk pindah sel (untuk dropdown petugas, pakai <strong>Alt + ↑/↓/←/→</strong> atau <strong>Tab</strong>).</span>
+          <span>Urutan per proyek: <strong>Jumlah Out</strong>, <strong>Dapat Disanggah</strong> (maks. 2 karakter), <strong>Sebelum Sanggahan</strong>, dan <strong>Setelah Sanggahan</strong>. Gunakan panah <strong>← ↑ ↓ →</strong> untuk pindah sel.</span>
         </div>
 
         <div class="legend">
@@ -438,26 +444,32 @@
             <table class="daily-table" id="daily-report-table">
               <colgroup>
                 <col class="time-column">
-                <col class="percent-column"><col class="percent-column">
-                <col class="percent-column"><col class="percent-column">
-                <col class="percent-column"><col class="percent-column">
+                <col class="out-column"><col class="sanggah-column"><col class="percent-column"><col class="percent-column">
+                <col class="out-column"><col class="sanggah-column"><col class="percent-column"><col class="percent-column">
+                <col class="out-column"><col class="sanggah-column"><col class="percent-column"><col class="percent-column">
                 <col class="staff-column"><col class="staff-column"><col class="staff-column">
                 <col class="staff-column"><col class="staff-column">
               </colgroup>
               <thead>
                 <tr>
                   <th class="time-heading" rowspan="2" scope="col">Jam</th>
-                  <th class="project-group-heading project-atm-heading" colspan="2" scope="colgroup">Reliability ATM</th>
-                  <th class="project-group-heading project-crm-heading" colspan="2" scope="colgroup">CRM</th>
-                  <th class="project-group-heading project-jalin-heading" colspan="2" scope="colgroup">JALIN</th>
+                  <th class="project-group-heading project-atm-heading" colspan="4" scope="colgroup">Reliability ATM</th>
+                  <th class="project-group-heading project-crm-heading" colspan="4" scope="colgroup">CRM</th>
+                  <th class="project-group-heading project-jalin-heading" colspan="4" scope="colgroup">JALIN</th>
                   <th class="admin-group-heading" colspan="3" scope="colgroup">Petugas Admin (3)</th>
                   <th class="assmen-group-heading" colspan="2" scope="colgroup">Petugas Assmen (2)</th>
                 </tr>
                 <tr>
+                  <th class="project-atm-subheading" scope="col">Jumlah<br>Out</th>
+                  <th class="project-atm-subheading" scope="col">Dapat<br>Disanggah</th>
                   <th class="project-atm-subheading" scope="col">Sebelum<br>Sanggahan</th>
                   <th class="project-atm-subheading" scope="col">Setelah<br>Sanggahan</th>
+                  <th class="project-crm-subheading" scope="col">Jumlah<br>Out</th>
+                  <th class="project-crm-subheading" scope="col">Dapat<br>Disanggah</th>
                   <th class="project-crm-subheading" scope="col">Sebelum<br>Sanggahan</th>
                   <th class="project-crm-subheading" scope="col">Setelah<br>Sanggahan</th>
+                  <th class="project-jalin-subheading" scope="col">Jumlah<br>Out</th>
+                  <th class="project-jalin-subheading" scope="col">Dapat<br>Disanggah</th>
                   <th class="project-jalin-subheading" scope="col">Sebelum<br>Sanggahan</th>
                   <th class="project-jalin-subheading" scope="col">Setelah<br>Sanggahan</th>
                   <th class="admin-subheading" scope="col">Admin 1</th>
@@ -732,6 +744,15 @@
       if (value >= 97) return 'tone-orange';
       return 'tone-red';
     }
+    function monthlyToneHex(value) {
+      if (value === null || Number.isNaN(value)) return { bg: '#ffffff', fg: '#10202e' };
+      if (value === 100) return { bg: '#00b0f0', fg: '#082032' };
+      if (value >= 99.3) return { bg: '#00b050', fg: '#062111' };
+      if (value >= 99) return { bg: '#92d050', fg: '#162e08' };
+      if (value >= 98) return { bg: '#ffff00', fg: '#363600' };
+      if (value >= 97) return { bg: '#ffc000', fg: '#3d2400' };
+      return { bg: '#ff0000', fg: '#ffffff' };
+    }
     function dailyTonePalette(value) {
       if (value === null || Number.isNaN(value)) return { bg: '#ffffff', border: '#d9e2e9', fg: '#5b6c7d' };
       if (value === 100) return { bg: '#94ccf7', border: '#4d9ed8', fg: '#103e63' };
@@ -973,8 +994,20 @@
         const tCell = document.createElement('td'); tCell.className = 'time-cell'; tCell.textContent = time; row.appendChild(tCell);
         let cIdx = 0;
         projects.forEach((project) => {
-          project.phases.forEach((phase, idx) => {
-            const cell = document.createElement('td'); cell.className = 'project-data-cell'; if (idx === 0) cell.classList.add('project-first-column');
+          const outCell = document.createElement('td'); outCell.className = 'project-out-cell project-first-column';
+          const outInp = document.createElement('input'); outInp.type = 'text'; outInp.inputMode = 'numeric'; outInp.maxLength = 2; outInp.placeholder = '0'; outInp.className = 'out-input';
+          outInp.dataset.field = `${time}|${project.key}_out`;
+          outInp.dataset.r = String(rIdx); outInp.dataset.c = String(cIdx++);
+          outCell.appendChild(outInp); row.appendChild(outCell);
+
+          const sanggahCell = document.createElement('td'); sanggahCell.className = 'project-sanggah-cell';
+          const sanggahInp = document.createElement('input'); sanggahInp.type = 'text'; sanggahInp.inputMode = 'numeric'; sanggahInp.maxLength = 2; sanggahInp.placeholder = '0'; sanggahInp.className = 'sanggah-input';
+          sanggahInp.dataset.field = `${time}|${project.key}_sanggah`;
+          sanggahInp.dataset.r = String(rIdx); sanggahInp.dataset.c = String(cIdx++);
+          sanggahCell.appendChild(sanggahInp); row.appendChild(sanggahCell);
+
+          project.phases.forEach((phase) => {
+            const cell = document.createElement('td'); cell.className = 'project-data-cell';
             const wrap = document.createElement('div'); wrap.className = 'percent-wrap';
             const inp = document.createElement('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '00'; inp.className = 'percent-input';
             inp.dataset.field = `${time}|${project.key}_${phase.key}`;
@@ -1008,7 +1041,7 @@
     }
 
     function enableArrowNavigation() {
-      const totalCols = projects.length * 2 + staff.length;
+      const totalCols = projects.length * 4 + staff.length;
       reportRows.addEventListener('keydown', (e) => {
         const el = e.target;
         if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
@@ -1087,6 +1120,10 @@
       document.querySelectorAll('[data-field]').forEach((input) => {
         const val = data[input.dataset.field] ?? data[input.dataset.legacyField] ?? '';
         if (input instanceof HTMLSelectElement) { selectSavedStaff(input, val); return; }
+        if (input.classList.contains('out-input') || input.classList.contains('sanggah-input')) {
+          input.value = String(val || '').slice(0, 2);
+          return;
+        }
         input.value = val;
         const p = parsePercent(input.value);
         if (p !== null && !Number.isNaN(p)) input.value = p.toFixed(2).replace('.', ',');
@@ -1192,7 +1229,13 @@
     buildTable();
     enableArrowNavigation();
     reportDate.value = localDateString();
-    reportRows.addEventListener('input', (e) => { if (e.target.classList.contains('percent-input')) applyColor(e.target); queueSave(); });
+    reportRows.addEventListener('input', (e) => {
+      if (e.target.classList.contains('percent-input')) applyColor(e.target);
+      if (e.target.classList.contains('out-input') || e.target.classList.contains('sanggah-input')) {
+        e.target.value = e.target.value.slice(0, 2);
+      }
+      queueSave();
+    });
     reportRows.addEventListener('change', (e) => { if (e.target instanceof HTMLSelectElement) queueSave(); });
     reportRows.addEventListener('focusout', (e) => {
       const inp = e.target; if (!inp.classList.contains('percent-input')) return;
@@ -1203,8 +1246,16 @@
     refreshCloudBtn?.addEventListener('click', () => syncMonthFromCloud(reportDate.value.slice(0, 7), true));
 
     downloadButton.addEventListener('click', () => {
-      const rows = [['Tanggal', 'Jam', 'ATM Sebelum', 'ATM Setelah', 'CRM Sebelum', 'CRM Setelah', 'JALIN Sebelum', 'JALIN Setelah']];
-      timeSlots.forEach((t) => { const get = (k) => document.querySelector(`[data-field="${t}|${k}"]`)?.value || ''; rows.push([reportDate.value, t, get('atm_before'), get('atm_after'), get('crm_before'), get('crm_after'), get('jalin_before'), get('jalin_after')]); });
+      const rows = [['Tanggal', 'Jam', 'ATM Jumlah Out', 'ATM Dapat Disanggah', 'ATM Sebelum', 'ATM Setelah', 'CRM Jumlah Out', 'CRM Dapat Disanggah', 'CRM Sebelum', 'CRM Setelah', 'JALIN Jumlah Out', 'JALIN Dapat Disanggah', 'JALIN Sebelum', 'JALIN Setelah']];
+      timeSlots.forEach((t) => {
+        const get = (k) => document.querySelector(`[data-field="${t}|${k}"]`)?.value || '';
+        rows.push([
+          reportDate.value, t,
+          get('atm_out'), get('atm_sanggah'), get('atm_before'), get('atm_after'),
+          get('crm_out'), get('crm_sanggah'), get('crm_before'), get('crm_after'),
+          get('jalin_out'), get('jalin_sanggah'), get('jalin_before'), get('jalin_after')
+        ]);
+      });
       downloadBlob(new Blob(['\ufeff' + rows.map((r) => r.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `Laporan_${reportDate.value}.csv`);
     });
 
@@ -1220,9 +1271,9 @@
     }
 
     captureButton.addEventListener('click', () => {
-      const colWidths = [84, 112, 112, 112, 112, 112, 112, 164, 164, 164, 164, 164];
+      const colWidths = [62, 56, 62, 86, 86, 56, 62, 86, 86, 56, 62, 86, 86, 120, 120, 120, 120, 120];
       const totalW = colWidths.reduce((a, b) => a + b, 0);
-      const headerH1 = 44, headerH2 = 54, rowH = 58, pad = 12;
+      const headerH1 = 40, headerH2 = 48, rowH = 52, pad = 10;
       const canvas = document.createElement('canvas');
       canvas.width = totalW + pad * 2;
       canvas.height = headerH1 + headerH2 + timeSlots.length * rowH + pad * 2;
@@ -1232,61 +1283,80 @@
 
       const xAt = (idx) => pad + colWidths.slice(0, idx).reduce((a, b) => a + b, 0);
       const drawCellBg = (x, y, w, h, fill) => {
-        ctx.fillStyle = fill;
-        ctx.fillRect(x, y, w, h);
-        ctx.strokeStyle = '#d3dee8';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+        ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = '#d3dee8'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
       };
 
-      // Header Row 1
       drawCellBg(xAt(0), pad, colWidths[0], headerH1 + headerH2, '#eef3f7');
-      ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 15px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 12px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('JAM', xAt(0) + colWidths[0] / 2, pad + (headerH1 + headerH2) / 2);
 
-      const drawGradHeader = (startCol, span, title, c1, c2, subBg, subFg, subLabels) => {
+      const drawProjHeader = (startCol, title, c1, c2, subBg, subFg) => {
         const x = xAt(startCol);
-        const w = colWidths.slice(startCol, startCol + span).reduce((a, b) => a + b, 0);
+        const w = colWidths.slice(startCol, startCol + 4).reduce((a, b) => a + b, 0);
         const grad = ctx.createLinearGradient(x, pad, x + w, pad);
         grad.addColorStop(0, c1); grad.addColorStop(1, c2);
         ctx.fillStyle = grad; ctx.fillRect(x, pad, w, headerH1);
         ctx.strokeStyle = '#c5d2de'; ctx.strokeRect(x + 0.5, pad + 0.5, w - 1, headerH1 - 1);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px Inter, Arial, sans-serif';
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px Inter, Arial, sans-serif';
         ctx.fillText(title, x + w / 2, pad + headerH1 / 2);
-
-        subLabels.forEach((lbl, i) => {
+        ['Jumlah\nOut', 'Dapat\nDisanggah', 'Sebelum\nSanggahan', 'Setelah\nSanggahan'].forEach((lbl, i) => {
           const sx = xAt(startCol + i), sw = colWidths[startCol + i];
           drawCellBg(sx, pad + headerH1, sw, headerH2, subBg);
-          ctx.fillStyle = subFg; ctx.font = 'bold 13px Inter, Arial, sans-serif';
+          ctx.fillStyle = subFg; ctx.font = 'bold 10.5px Inter, Arial, sans-serif';
           const lines = lbl.split('\n');
-          if (lines.length === 2) {
-            ctx.fillText(lines[0], sx + sw / 2, pad + headerH1 + headerH2 * 0.35);
-            ctx.fillText(lines[1], sx + sw / 2, pad + headerH1 + headerH2 * 0.72);
-          } else {
-            ctx.fillText(lbl, sx + sw / 2, pad + headerH1 + headerH2 / 2);
-          }
+          ctx.fillText(lines[0], sx + sw / 2, pad + headerH1 + headerH2 * 0.34);
+          ctx.fillText(lines[1], sx + sw / 2, pad + headerH1 + headerH2 * 0.72);
         });
       };
 
-      drawGradHeader(1, 2, 'RELIABILITY ATM', '#1b5f92', '#1b5f92', '#eef4f8', '#233b50', ['Sebelum\nSanggahan', 'Setelah\nSanggahan']);
-      drawGradHeader(3, 2, 'CRM', '#0b4f9c', '#c49a6c', '#efe9e2', '#4c3823', ['Sebelum\nSanggahan', 'Setelah\nSanggahan']);
-      drawGradHeader(5, 2, 'JALIN', '#0b4f9c', '#c8102e', '#f8e6e9', '#671422', ['Sebelum\nSanggahan', 'Setelah\nSanggahan']);
-      drawGradHeader(7, 3, 'PETUGAS ADMIN (3)', '#f4f7fa', '#f4f7fa', '#f7fafc', '#233b50', ['Admin 1', 'Admin 2', 'Admin 3']);
-      drawGradHeader(10, 2, 'PETUGAS ASSMEN (2)', '#f5faf7', '#f5faf7', '#edf8f2', '#1f543b', ['Assmen 1', 'Assmen 2']);
-      ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 14px Inter, Arial, sans-serif';
-      ctx.fillText('PETUGAS ADMIN (3)', xAt(7) + colWidths.slice(7, 10).reduce((a, b) => a + b, 0) / 2, pad + headerH1 / 2);
-      ctx.fillStyle = '#124d34';
-      ctx.fillText('PETUGAS ASSMEN (2)', xAt(10) + colWidths.slice(10, 12).reduce((a, b) => a + b, 0) / 2, pad + headerH1 / 2);
+      drawProjHeader(1, 'RELIABILITY ATM', '#0b4f9c', '#087e70', '#e3f1f8', '#12435b');
+      drawProjHeader(5, 'CRM', '#0b4f9c', '#c49a6c', '#efe9e2', '#4c3823');
+      drawProjHeader(9, 'JALIN', '#0b4f9c', '#c8102e', '#f8e6e9', '#671422');
 
-      // Rows
+      const drawStaffHeader = (startCol, span, title, subBg, subFg, titleFg, labels) => {
+        const x = xAt(startCol);
+        const w = colWidths.slice(startCol, startCol + span).reduce((a, b) => a + b, 0);
+        drawCellBg(x, pad, w, headerH1, subBg);
+        ctx.fillStyle = titleFg; ctx.font = 'bold 12px Inter, Arial, sans-serif';
+        ctx.fillText(title, x + w / 2, pad + headerH1 / 2);
+        labels.forEach((lbl, i) => {
+          const sx = xAt(startCol + i), sw = colWidths[startCol + i];
+          drawCellBg(sx, pad + headerH1, sw, headerH2, subBg);
+          ctx.fillStyle = subFg; ctx.font = 'bold 11px Inter, Arial, sans-serif';
+          ctx.fillText(lbl, sx + sw / 2, pad + headerH1 + headerH2 / 2);
+        });
+      };
+
+      drawStaffHeader(13, 3, 'PETUGAS ADMIN (3)', '#f4f7fa', '#233b50', '#1b2a38', ['Admin 1', 'Admin 2', 'Admin 3']);
+      drawStaffHeader(16, 2, 'PETUGAS ASSMEN (2)', '#edf8f2', '#1f543b', '#124d34', ['Assmen 1', 'Assmen 2']);
+
       timeSlots.forEach((t, rIdx) => {
         const y = pad + headerH1 + headerH2 + rIdx * rowH;
         drawCellBg(xAt(0), y, colWidths[0], rowH, '#f5f8fa');
-        ctx.fillStyle = '#12304a'; ctx.font = 'bold 15px Inter, Arial, sans-serif';
+        ctx.fillStyle = '#12304a'; ctx.font = 'bold 12px Inter, Arial, sans-serif';
         ctx.fillText(t, xAt(0) + colWidths[0] / 2, y + rowH / 2);
 
         let colCursor = 1;
         projects.forEach((proj) => {
+          const ox = xAt(colCursor), ow = colWidths[colCursor];
+          drawCellBg(ox, y, ow, rowH, '#fff9ec');
+          const outVal = (document.querySelector(`[data-field="${t}|${proj.key}_out"]`)?.value?.trim() || '').slice(0, 2);
+          drawRoundedRect(ctx, ox + 4, y + 8, ow - 8, rowH - 16, 6);
+          ctx.fillStyle = '#fffdf7'; ctx.fill(); ctx.strokeStyle = '#e6c688'; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = '#5b3b07'; ctx.font = 'bold 12px Inter, Arial, sans-serif';
+          ctx.fillText(outVal || '0', ox + ow / 2, y + rowH / 2 + 0.5);
+          colCursor++;
+
+          const sx = xAt(colCursor), sw = colWidths[colCursor];
+          drawCellBg(sx, y, sw, rowH, '#eef7ff');
+          const sanggahVal = (document.querySelector(`[data-field="${t}|${proj.key}_sanggah"]`)?.value?.trim() || '').slice(0, 2);
+          drawRoundedRect(ctx, sx + 4, y + 8, sw - 8, rowH - 16, 6);
+          ctx.fillStyle = '#f7fbff'; ctx.fill(); ctx.strokeStyle = '#9fc7e8'; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = '#124872'; ctx.font = 'bold 12px Inter, Arial, sans-serif';
+          ctx.fillText(sanggahVal || '0', sx + sw / 2, y + rowH / 2 + 0.5);
+          colCursor++;
+
           proj.phases.forEach((phase) => {
             const x = xAt(colCursor), w = colWidths[colCursor];
             drawCellBg(x, y, w, rowH, '#fbfcfe');
@@ -1294,16 +1364,13 @@
             const rawVal = inp?.value?.trim() || '';
             const parsed = parsePercent(rawVal);
             const pal = dailyTonePalette(parsed);
-            const boxX = x + 7, boxY = y + 9, boxW = w - 24, boxH = rowH - 18;
-            drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 7);
-            ctx.fillStyle = pal.bg; ctx.fill();
-            ctx.strokeStyle = pal.border; ctx.lineWidth = 1.4; ctx.stroke();
-
-            const textVal = rawVal || '00';
-            ctx.fillStyle = pal.fg; ctx.font = 'bold 15px Inter, Arial, sans-serif';
-            ctx.fillText(textVal, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
-            ctx.fillStyle = '#667789'; ctx.font = '12px Inter, Arial, sans-serif';
-            ctx.fillText('%', x + w - 8, y + rowH / 2 + 1);
+            const boxX = x + 3, boxY = y + 8, boxW = w - 16, boxH = rowH - 16;
+            drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 6);
+            ctx.fillStyle = pal.bg; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.fillStyle = pal.fg; ctx.font = 'bold 11.5px Inter, Arial, sans-serif';
+            ctx.fillText(rawVal || '00', boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+            ctx.fillStyle = '#667789'; ctx.font = '10px Inter, Arial, sans-serif';
+            ctx.fillText('%', x + w - 5, y + rowH / 2 + 1);
             colCursor++;
           });
         });
@@ -1314,12 +1381,11 @@
           drawCellBg(x, y, w, rowH, bg);
           const sel = document.querySelector(`[data-field="${t}|${person.key}"]`);
           const label = getSelectedStaffLabel(sel);
-          const boxX = x + 7, boxY = y + 9, boxW = w - 14, boxH = rowH - 18;
-          drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 7);
+          drawRoundedRect(ctx, x + 4, y + 8, w - 8, rowH - 16, 6);
           ctx.fillStyle = '#ffffff'; ctx.fill();
-          ctx.strokeStyle = person.group === 'admin' ? '#abc8e0' : '#9ed4c9'; ctx.lineWidth = 1.3; ctx.stroke();
-          ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 13px Inter, Arial, sans-serif';
-          ctx.fillText(`${label}  ⌄`, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+          ctx.strokeStyle = person.group === 'admin' ? '#abc8e0' : '#9ed4c9'; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = '#1b2a38'; ctx.font = 'bold 11px Inter, Arial, sans-serif';
+          ctx.fillText(`${label} ⌄`, x + w / 2, y + rowH / 2 + 0.5);
           colCursor++;
         });
       });
@@ -1331,17 +1397,146 @@
       }, 'image/png');
     });
 
+    function captureMonthlyCanvasPng(projectKey, projectTitle, ym, statusTarget) {
+      const dash = monthlyDashboards[projectKey];
+      if (!dash) return;
+      if (statusTarget) statusTarget.textContent = 'Mengekspor PNG bulanan (cepat)...';
+      const [year, month] = ym.split('-').map(Number);
+      const days = getDaysInMonth(ym);
+      const labelColW = 72, dayColW = 46, rowH = 28, headH = 32, bannerH = 54, gapH = 20, pad = 14;
+      const tableW = labelColW + days * dayColW;
+      const blockH = bannerH + headH * 2 + (shortHours.length + 4) * rowH;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = tableW + pad * 2;
+      canvas.height = blockH * 2 + gapH + pad * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f4f7fb';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const phases = [
+        { key: 'before', label: 'SEBELUM SANGGAHAN', topBg: '#0b4f9c', dayBg: projectKey === 'atm' ? '#00a8ea' : projectKey === 'crm' ? '#c49a6c' : '#c8102e' },
+        { key: 'after', label: 'SETELAH SANGGAHAN', topBg: '#12304a', dayBg: projectKey === 'atm' ? '#009fe3' : projectKey === 'crm' ? '#b3895b' : '#a80d25' }
+      ];
+
+      phases.forEach((pCfg, pIdx) => {
+        const baseY = pad + pIdx * (blockH + gapH);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(pad, baseY, tableW, bannerH);
+        ctx.strokeStyle = '#b8c6d4'; ctx.strokeRect(pad + 0.5, baseY + 0.5, tableW - 1, bannerH - 1);
+        ctx.fillStyle = '#0b2438'; ctx.font = 'bold 14px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`REPORT PERFORMANCE RELIABILITY ${projectTitle} ${monthNamesId[month - 1]} ${year} CABANG BEKASI — ${pCfg.label}`, pad + tableW / 2, baseY + 20);
+        ctx.fillStyle = '#2c4356'; ctx.font = 'bold 11.5px Inter, Arial, sans-serif';
+        ctx.fillText('PT. BRINGIN GIGANTARA KANTOR CABANG BEKASI', pad + tableW / 2, baseY + 40);
+
+        const h1Y = baseY + bannerH;
+        ctx.fillStyle = pCfg.topBg; ctx.fillRect(pad, h1Y, labelColW, headH);
+        ctx.fillRect(pad + labelColW, h1Y, days * dayColW, headH);
+        ctx.strokeStyle = '#9bb0c4'; ctx.strokeRect(pad + 0.5, h1Y + 0.5, labelColW - 1, headH - 1);
+        ctx.strokeRect(pad + labelColW + 0.5, h1Y + 0.5, days * dayColW - 1, headH - 1);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px Inter, Arial, sans-serif';
+        ctx.fillText('Lock', pad + labelColW / 2, h1Y + headH / 2);
+        ctx.fillText(`Reliability ${projectTitle} BGI Bekasi (%) — ${pCfg.label}`, pad + labelColW + (days * dayColW) / 2, h1Y + headH / 2);
+
+        const h2Y = h1Y + headH;
+        ctx.fillStyle = pCfg.dayBg; ctx.fillRect(pad, h2Y, labelColW, headH);
+        ctx.strokeRect(pad + 0.5, h2Y + 0.5, labelColW - 1, headH - 1);
+        ctx.fillStyle = '#ffffff'; ctx.fillText('Hour', pad + labelColW / 2, h2Y + headH / 2);
+        for (let d = 1; d <= days; d++) {
+          const dx = pad + labelColW + (d - 1) * dayColW;
+          ctx.fillStyle = pCfg.dayBg; ctx.fillRect(dx, h2Y, dayColW, headH);
+          ctx.strokeRect(dx + 0.5, h2Y + 0.5, dayColW - 1, headH - 1);
+          ctx.fillStyle = '#ffffff'; ctx.fillText(String(d), dx + dayColW / 2, h2Y + headH / 2);
+        }
+
+        const matrix = {};
+        const bodyY = h2Y + headH;
+        shortHours.forEach((hr, tIdx) => {
+          const ry = bodyY + tIdx * rowH;
+          ctx.fillStyle = '#f2f5f8'; ctx.fillRect(pad, ry, labelColW, rowH);
+          ctx.strokeRect(pad + 0.5, ry + 0.5, labelColW - 1, rowH - 1);
+          ctx.fillStyle = '#12304a'; ctx.font = 'bold 11.5px Inter, Arial, sans-serif';
+          ctx.fillText(hr, pad + labelColW / 2, ry + rowH / 2);
+
+          for (let d = 1; d <= days; d++) {
+            const dx = pad + labelColW + (d - 1) * dayColW;
+            const raw = dash.getDailyVal(ym, d, tIdx, pCfg.key);
+            const parsed = parsePercent(raw);
+            let bg = '#ffffff', fg = '#10202e', text = raw || '';
+            if (parsed !== null && !Number.isNaN(parsed)) {
+              matrix[`${d}|${hr}`] = parsed;
+              const pal = monthlyToneHex(parsed);
+              bg = pal.bg; fg = pal.fg;
+              text = parsed.toFixed(2).replace('.', ',');
+            } else {
+              matrix[`${d}|${hr}`] = null;
+            }
+            ctx.fillStyle = bg; ctx.fillRect(dx, ry, dayColW, rowH);
+            ctx.strokeStyle = '#b8c6d4'; ctx.strokeRect(dx + 0.5, ry + 0.5, dayColW - 1, rowH - 1);
+            ctx.fillStyle = fg; ctx.font = 'bold 10.5px Inter, Arial, sans-serif';
+            ctx.fillText(text, dx + dayColW / 2, ry + rowH / 2);
+          }
+        });
+
+        const sumStartY = bodyY + shortHours.length * rowH + 8;
+        const summaries = [
+          { label: 'Harian', bg: '#d9d9d9', lblBg: '#bfbfbf', fg: '#111111' },
+          { label: 'Sanggah', bg: '#eceff2', lblBg: '#a6a6a6', fg: '#52606d' },
+          { label: 'Bulanan', bg: '#ffffff', lblBg: '#f2f5f8', fg: '#111111' }
+        ];
+        const dayAvgs = {};
+        for (let d = 1; d <= days; d++) {
+          let sum = 0, cnt = 0;
+          shortHours.forEach((hr) => { const v = matrix[`${d}|${hr}`]; if (v !== null) { sum += v; cnt++; } });
+          dayAvgs[d] = cnt ? sum / cnt : null;
+        }
+        summaries.forEach((sCfg, sIdx) => {
+          const sy = sumStartY + sIdx * rowH;
+          ctx.fillStyle = sCfg.lblBg; ctx.fillRect(pad, sy, labelColW, rowH);
+          ctx.strokeStyle = '#b8c6d4'; ctx.strokeRect(pad + 0.5, sy + 0.5, labelColW - 1, rowH - 1);
+          ctx.fillStyle = '#111111'; ctx.font = 'bold 11px Inter, Arial, sans-serif';
+          ctx.fillText(sCfg.label, pad + labelColW / 2, sy + rowH / 2);
+
+          let runSum = 0, runCnt = 0;
+          for (let d = 1; d <= days; d++) {
+            const dx = pad + labelColW + (d - 1) * dayColW;
+            const avg = dayAvgs[d];
+            let cellBg = sCfg.bg, cellFg = sCfg.fg, txt = '';
+            if (sCfg.label === 'Harian') {
+              txt = avg !== null ? avg.toFixed(2).replace('.', ',') : '';
+            } else if (sCfg.label === 'Sanggah') {
+              txt = pCfg.key === 'before' ? '—' : '';
+            } else {
+              if (avg !== null) { runSum += avg; runCnt++; }
+              const cum = runCnt ? runSum / runCnt : null;
+              if (cum !== null) {
+                txt = cum.toFixed(2).replace('.', ',');
+                const pal = monthlyToneHex(cum);
+                cellBg = pal.bg; cellFg = pal.fg;
+              }
+            }
+            ctx.fillStyle = cellBg; ctx.fillRect(dx, sy, dayColW, rowH);
+            ctx.strokeStyle = '#b8c6d4'; ctx.strokeRect(dx + 0.5, sy + 0.5, dayColW - 1, rowH - 1);
+            ctx.fillStyle = cellFg; ctx.font = 'bold 10px Inter, Arial, sans-serif';
+            ctx.fillText(txt, dx + dayColW / 2, sy + rowH / 2);
+          }
+        });
+      });
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const filename = `Bulanan_${projectTitle}_${ym}.png`;
+        downloadBlob(blob, filename);
+        if (statusTarget) statusTarget.textContent = `PNG tersimpan: ${filename} (mode cepat)`;
+      }, 'image/png');
+    }
+
     async function captureElementPng(element, filename, statusTarget) {
       if (!element) return;
       if (statusTarget) statusTarget.textContent = 'Menyiapkan tangkapan layar PNG...';
       try {
         if (typeof window.html2canvas === 'function') {
-          const canvas = await window.html2canvas(element, {
-            backgroundColor: '#f4f7fb',
-            scale: 2,
-            useCORS: true,
-            logging: false
-          });
+          const canvas = await window.html2canvas(element, { backgroundColor: '#f4f7fb', scale: 1.5, useCORS: true, logging: false });
           canvas.toBlob((blob) => {
             if (!blob) return;
             downloadBlob(blob, filename);
@@ -1365,7 +1560,6 @@
       const monthPicker = document.getElementById(`${projectKey}-month-picker`);
       const exportCsvBtn = document.getElementById(`${projectKey}-export-csv`);
       const capturePngBtn = document.getElementById(`${projectKey}-capture-png`);
-      const stackEl = document.getElementById(`${projectKey}-monthly-stack`);
       const statusEl = document.getElementById(`${projectKey}-save-status`);
       const phasesConfig = [
         { phase: 'before', label: 'SEBELUM SANGGAHAN', titleEl: document.getElementById(`${projectKey}-monthly-title-before`), theadEl: document.getElementById(`${projectKey}-monthly-thead-before`), tbodyEl: document.getElementById(`${projectKey}-monthly-tbody-before`) },
@@ -1448,7 +1642,7 @@
       }
       capturePngBtn?.addEventListener('click', () => {
         const ym = monthPicker.value || localDateString().slice(0, 7);
-        captureElementPng(stackEl, `Bulanan_${projectTitle}_${ym}.png`, statusEl);
+        captureMonthlyCanvasPng(projectKey, projectTitle, ym, statusEl);
       });
       exportCsvBtn.addEventListener('click', () => {
         const ym = monthPicker.value || localDateString().slice(0, 7);
@@ -1459,7 +1653,7 @@
       monthPicker.value = reportDate.value.slice(0, 7);
       monthPicker.addEventListener('change', () => { render(); syncMonthFromCloud(monthPicker.value, false); });
       render();
-      return { render, monthPicker };
+      return { render, monthPicker, getDailyVal };
     }
 
     monthlyDashboards.atm = setupMonthlyProjectDashboard('atm', 'ATM');
@@ -1494,7 +1688,6 @@
     [qtyAtm, qtyCrm, qtyJalin, simAtm, simCrm, simJalin].forEach((el) => el.addEventListener('input', () => recalcKelolaan(true, true)));
     recalcKelolaan(false, false);
 
-    // Realtime subscription (otomatis update antar-PC & Android)
     if (supabase) {
       supabase.channel('reliability-live')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'harian_laporan' }, (payload) => {
